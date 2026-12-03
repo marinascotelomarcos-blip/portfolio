@@ -320,3 +320,9 @@ section[id] { scroll-margin-top: 24px; }
 
 .rf .rm-svg path.rm-base { fill: none; stroke: color-mix(in oklab, var(--ink) 38%, transparent); }
 .rf .rm-svg path.rm-line { fill: none; stroke: var(--teal); }
+
+.rf-more { margin: 8px 0 0; text-align: center; }
+.rf-more a { display: inline-flex; gap: 10px; align-items: center; padding: 11px 20px; border: 1px solid color-mix(in oklab, var(--teal) 45%, var(--rule)); border-radius: 999px; color: var(--ink); text-decoration: none; transition: background .25s, transform .25s, border-color .25s; }
+.rf-more a:hover { background: color-mix(in oklab, var(--teal) 16%, transparent); border-color: var(--teal); transform: translateY(-2px); }
+.rf-more a span { color: var(--teal); transition: transform .25s; }
+.rf-more a:hover span { transform: translateX(4px); }

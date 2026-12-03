@@ -143,28 +143,36 @@ const mapSvg = raw
       head.setAttribute('cx', String(c.x)); head.setAttribute('cy', String(c.y)); head.setAttribute('r', String(0.8 * u));
       head.style.opacity = P > 0.01 && P < segs.length - 0.01 ? '1' : '0';
     };
-    const go = (to: number, side: number) => {
-      cancelAnimationFrame(raf);
-      const from = P, shFrom = SH, shTo = side;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || (from === to && shFrom === shTo)) { P = to; SH = shTo; render(); return; }
-      const dur = Math.min(2600, 900 + Math.abs(to - from) * 900), t0 = performance.now();
-      const tick = (now: number) => {
-        const t = Math.min(Math.max((now - t0) / dur, 0), 1);
-        P = from + (to - from) * ease(t); SH = shFrom + (shTo - shFrom) * ease(t); render();
-        if (t < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
+    // Cámara continua: el objetivo sale de la posición del scroll y la cámara lo persigue con amortiguación
+    let tP = 0, tSH = 1, loop = 0;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const smooth = (x: number) => { const t = Math.min(Math.max(x, 0), 1); return t * t * (3 - 2 * t); };
+    const frame = () => {
+      const k = reduce ? 1 : 0.075;
+      P += (tP - P) * k; SH += (tSH - SH) * k;
+      if (Math.abs(tP - P) < 0.0008 && Math.abs(tSH - SH) < 0.002) { P = tP; SH = tSH; render(); loop = 0; return; }
+      render(); loop = requestAnimationFrame(frame);
     };
-        let cur = -1;
+    const kick = () => { if (!loop) loop = requestAnimationFrame(frame); };
+    let cur = -1;
     const upd = () => {
       const line = innerHeight * (mq.matches ? 0.62 : 0.5);
+      const tops = steps.map((s) => s.getBoundingClientRect().top);
       let idx = 0;
-      steps.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) idx = i; });
-      if (idx === cur) return;
-      cur = idx;
-      steps.forEach((s, i) => s.classList.toggle('on', i === idx));
-      hudN.textContent = String(idx + 1).padStart(2, '0'); hudBar.style.transform = `scaleX(${(idx + 1) / steps.length})`;
-      go(Math.max(stepStop[idx], 0), idx % 2 === 0 ? 1 : -1);
+      tops.forEach((t, i) => { if (t <= line) idx = i; });
+      if (idx !== cur) {
+        cur = idx;
+        steps.forEach((s, i) => s.classList.toggle('on', i === idx));
+        hudN.textContent = String(idx + 1).padStart(2, '0'); hudBar.style.transform = `scaleX(${(idx + 1) / steps.length})`;
+      }
+      const nx = Math.min(idx + 1, steps.length - 1);
+      const span = Math.max(tops[nx] - tops[idx], 1);
+      const g = idx === nx ? 0 : smooth(((line - tops[idx]) / span - 0.3) / 0.6);
+      const a0 = Math.max(stepStop[idx], 0), a1 = Math.max(stepStop[nx], 0);
+      tP = a0 + (a1 - a0) * g;
+      const s0 = idx % 2 === 0 ? 1 : -1, s1 = nx % 2 === 0 ? 1 : -1;
+      tSH = s0 + (s1 - s0) * smooth(((line - tops[idx]) / span - 0.2) / 0.7);
+      kick();
     };
     addEventListener('scroll', upd, { passive: true });
     addEventListener('resize', () => render());

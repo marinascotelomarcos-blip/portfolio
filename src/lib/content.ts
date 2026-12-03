@@ -130,7 +130,7 @@ export const T: Record<Lang, Dict> = {
       room: [
         { id: 'cards', label: 'Cinco Vidas', status: 'In production', href: '/en/projects/cinco-vidas/' },
         { id: 'phone', label: 'Personal Dashboard', status: 'Private · in use', href: '/en/projects/dashboard/' },
-        { id: 'globe', label: 'Route', status: 'Studies and work', href: '/en/ruta/' },
+        { id: 'globe', label: 'Route', status: 'California to Poznań', href: '/en/ruta/' },
         { id: 'ciclo', label: 'CICLO Watches', status: 'Course project', href: '/en/projects/ciclo-watches/' },
       ],
       roomHint: 'Drag to turn the objects. Click one to open it.',
@@ -382,7 +382,7 @@ export const T: Record<Lang, Dict> = {
       room: [
         { id: 'cards', label: 'Cinco Vidas', status: 'En producción', href: '/es/projects/cinco-vidas/' },
         { id: 'phone', label: 'Dashboard personal', status: 'Privado · en uso', href: '/es/projects/dashboard/' },
-        { id: 'globe', label: 'Ruta', status: 'Estudios y trabajo', href: '/es/ruta/' },
+        { id: 'globe', label: 'Ruta', status: 'De California a Poznań', href: '/es/ruta/' },
         { id: 'ciclo', label: 'CICLO Watches', status: 'Proyecto de clase', href: '/es/projects/ciclo-watches/' },
       ],
       roomHint: 'Arrastra para girar los objetos. Pulsa uno para abrirlo.',
