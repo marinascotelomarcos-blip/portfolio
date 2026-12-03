@@ -1,0 +1,73 @@
+---
+// Columna izquierda fija (rama change/forma-clara): mi muñeco, el índice de la página, mis contactos en logos y el interruptor claro/oscuro.
+import { LOGOS } from '../lib/logos';
+import { EMAIL, CV, LINKEDIN, GITHUB, INSTAGRAM, type Lang } from '../lib/content';
+import { f, CHAT_VISIBLE } from '../lib/forma';
+interface Props { lang: Lang; path?: string }
+const { lang, path = '/' } = Astro.props;
+const x = f(lang);
+const en = lang === 'en';
+const other: Lang = en ? 'es' : 'en';
+const base = `/${lang}`;
+const index = [
+  ['sobre-mi', x.nav.about],
+  ['pregunta', x.nav.ask],
+  ['projects', x.nav.projects],
+  ['ruta', x.nav.route],
+  ['contacto', x.nav.contact],
+];
+const contacts = [
+  { id: 'linkedin', href: LINKEDIN, ext: true },
+  { id: 'github', href: GITHUB, ext: true },
+  { id: 'mail', href: `mailto:${EMAIL}`, ext: false },
+  { id: 'cv', href: CV, ext: true },
+  ...(INSTAGRAM ? [{ id: 'instagram', href: INSTAGRAM, ext: true }] : []),
+];
+---
+<aside class="side" aria-label={x.nav.label}>
+  <a class="side-fig" href={`${base}/#sobre-mi`} aria-label={en ? 'About me' : 'Sobre mí'}>
+    <img src="/img/marcos-character.webp" alt={en ? 'Illustration of Marcos: curly hair, amber glasses, cream knit and trousers' : 'Ilustración de Marcos: pelo rizado, gafas ámbar, jersey y pantalón crema'} width="380" height="1148" loading="eager" decoding="async" />
+  </a>
+  <div class="side-id">
+    <b>Marcos Mariñas Cotelo</b>
+    <span class="mono side-status"><i></i>{x.hero.status}</span>
+  </div>
+  <nav class="side-nav" aria-label={x.nav.label}>
+    {index.filter(([id]) => id !== 'pregunta' || CHAT_VISIBLE).map(([id, label]) => (
+      <a href={`#${id}`} data-spy={id}><span>{label}</span></a>
+    ))}
+  </nav>
+  <div class="side-foot">
+    <ul class="side-contacts">
+      {contacts.map((c) => {
+        const g = LOGOS[c.id];
+        return (
+          <li><a href={c.href} style={`--c:${g.hex}`} aria-label={g.name[lang]} title={g.name[lang]} {...(c.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+            {g.kind === 'brand' && <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={g.path} /></svg>}
+            {g.kind === 'glyph' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{g.paths.map((d) => <path d={d} />)}</svg>}
+            {g.kind === 'mono' && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="1.6" /><text x="12" y="15.6" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" font-family="system-ui, sans-serif">{g.text}</text></svg>}
+          </a></li>
+        );
+      })}
+    </ul>
+    <div class="side-tools">
+      <button class="side-mode" type="button" id="mode-toggle" aria-pressed="false" aria-label={en ? 'Switch light / dark' : 'Cambiar claro / oscuro'}>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" /></svg>
+        <span class="sr" id="mode-label"></span>
+      </button>
+      <a class="side-lang mono" href={`/${other}${path}`} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+    </div>
+  </div>
+</aside>
+<script>
+  /* El índice marca la parte que estás leyendo */
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.side-nav a[data-spy]'));
+  const targets = links.map((a) => document.getElementById(a.dataset.spy!)).filter(Boolean) as HTMLElement[];
+  if (targets.length) {
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.dataset.spy === e.target.id)); });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    targets.forEach((t) => io.observe(t));
+  }
+</script>

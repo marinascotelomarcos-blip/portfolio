@@ -10,7 +10,7 @@ export const CHAT_VISIBLE = Boolean(CHAT_ENDPOINT) || CHAT_PREVIEW;
 
 export const F = {
   es: {
-    nav: { about: 'Sobre mí', ask: 'Pregúntale', exp: 'Experiencia', projects: 'Proyectos', contact: 'Contacto', label: 'Principal' },
+    nav: { about: 'Sobre mí', ask: 'Pregúntale a mi CV', exp: 'Experiencia', projects: 'Proyectos', route: 'Mi ruta', contact: 'Contacto', label: 'Principal' },
     hero: {
       status: 'Disponible desde enero de 2027',
       intro: 'Estudiante de 4.º de Ingeniería de la Empresa (UIE, A Coruña). Busco prácticas curriculares desde enero de 2027, en gestión de proyectos, finanzas u operaciones.',
@@ -55,7 +55,7 @@ export const F = {
     ruta: { title: 'La ruta', lede: 'Dónde he estudiado y trabajado, y lo que viene.', back: 'Volver al inicio' },
   },
   en: {
-    nav: { about: 'About', ask: 'Ask', exp: 'Experience', projects: 'Projects', contact: 'Contact', label: 'Main' },
+    nav: { about: 'About', ask: 'Ask my CV', exp: 'Experience', projects: 'Projects', route: 'My route', contact: 'Contact', label: 'Main' },
     hero: {
       status: 'Available from January 2027',
       intro: 'Fourth-year Business Engineering student (UIE, A Coruña). Looking for a curricular internship from January 2027, in project management, finance or operations.',

@@ -355,3 +355,15 @@ html.flying .bg-fx *, html.flying .ticker-track { animation-play-state: paused !
   .md-box .md-tab { min-height: 44px; }
   .sb { min-width: 44px; justify-content: center; }
 }
+
+/* Page colour glows: they used to be the background of <main>, so each one ended in a hard horizontal edge wherever <main> ended (on short pages like Contact,
+   the blue glow was cut dead at the bottom of the content). They now live on their own layer that fades out at the top and bottom of <main>. */
+main { background: none; }
+main::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(46vw 30vw at 102% 22%, color-mix(in oklab, var(--teal) 14%, transparent), transparent 70%),
+    radial-gradient(44vw 30vw at -4% 50%, color-mix(in oklab, var(--teal) 12%, transparent), transparent 70%),
+    radial-gradient(46vw 30vw at 104% 80%, color-mix(in oklab, var(--teal) 13%, transparent), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 120px, #000 calc(100% - 300px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 120px, #000 calc(100% - 300px), transparent); }
+main.gate-main::before { display: none; }

@@ -1,0 +1,56 @@
+---
+// Mi ruta con scroll (rama change/forma-clara): el globo se queda fijo y gira hacia cada punto de la ruta según vas bajando.
+// Mismos datos y mismo globo que /ruta/ (que conserva las flechas y el cohete); aquí no hay botones, manda el scroll.
+import { VISITED, T, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const h = T[lang].home;
+const a = T[lang].about;
+const ui = h.routeUi;
+const [cal, san, cor, poz, next] = h.route;
+const edu = a.edu, exp = a.exp;
+type Item = { kind: 'study' | 'work' | 'next'; when: string; title: string; line: string; text?: string; lat?: number; lon?: number };
+const work = (i: number): Item => ({ kind: 'work', when: exp[i].when, title: exp[i].role, line: exp[i].org, text: exp[i].what });
+const items: Item[] = [
+  { kind: 'study', when: cal.when, title: cal.where, line: edu[3].org, text: edu[3].title, lat: cal.lat, lon: cal.lon },
+  { kind: 'study', when: san.when, title: san.where, line: edu[2].org, text: edu[2].title, lat: san.lat, lon: san.lon },
+  { kind: 'study', when: cor.when, title: cor.where, line: edu[0].org, text: edu[0].title + ' · ' + edu[0].when, lat: cor.lat, lon: cor.lon },
+  work(3), work(2), work(1),
+  { kind: 'study', when: edu[1].when, title: poz.where, line: edu[1].org, text: edu[1].title, lat: poz.lat, lon: poz.lon },
+  work(0),
+];
+const kindLabel = { study: ui.study, work: ui.work, next: ui.next };
+const stops = items.map((i) => (i.lat !== undefined ? { lat: i.lat, lon: i.lon } : null));
+const kinds = items.map((i) => i.kind);
+---
+<div class="rs" data-rs>
+  <div class="rs-globe tour-globe">
+    <div class="scene scene-route" data-scene="route" data-step="0" data-stops={JSON.stringify(stops)} data-kinds={JSON.stringify(kinds)} data-visited={JSON.stringify(VISITED)} aria-hidden="true"><canvas></canvas></div>
+  </div>
+  <ol class="rs-steps">
+    {items.map((it, i) => (
+      <li class:list={['rs-step', i === 0 && 'on']} data-i={i} data-kind={it.kind}>
+        <span class="stop-kind mono">{kindLabel[it.kind]} · <span class="tnum">{it.when}</span></span>
+        <h3>{it.title}</h3>
+        <p class="stop-line">{it.line}</p>
+        {it.text && <p class="stop-text">{it.text}</p>}
+      </li>
+    ))}
+  </ol>
+</div>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-rs]');
+  if (root) {
+    const scene = root.querySelector<HTMLElement>('[data-scene]')!;
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('.rs-step'));
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const i = (e.target as HTMLElement).dataset.i!;
+        scene.dataset.step = i;
+        steps.forEach((s) => s.classList.toggle('on', s === e.target));
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach((s) => io.observe(s));
+  }
+</script>
