@@ -2,6 +2,7 @@
 // Mi ruta con scroll (rama change/forma-clara): el globo se queda fijo y gira hacia cada punto de la ruta según vas bajando.
 // Mismos datos y mismo globo que /ruta/ (que conserva las flechas y el cohete); aquí no hay botones, manda el scroll.
 import { VISITED, T, type Lang } from '../lib/content';
+import raw from '../lib/world.svg?raw';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const h = T[lang].home;
@@ -20,12 +21,26 @@ const items: Item[] = [
   work(0),
 ];
 const kindLabel = { study: ui.study, work: ui.work, next: ui.next };
-const stops = items.map((i) => (i.lat !== undefined ? { lat: i.lat, lon: i.lon } : null));
-const kinds = items.map((i) => i.kind);
+// Proyección Natural Earth del mapa propio (la misma que usa el globo de /ruta/)
+const NE = { sx: 181.91, ox: 500.16, sy: -182.83, oy: 259.39 };
+const px = (latDeg: number, lonDeg: number) => { const f = (latDeg * Math.PI) / 180, p2 = f * f, p4 = p2 * p2; const y = f * (1.007226 + p2 * (0.015085 + p4 * (-0.044475 + 0.028874 * p2 - 0.005916 * p4))); const kx = 0.8707 - 0.131979 * p2 + p4 * (-0.013791 + p4 * (0.003971 * p2 - 0.001529 * p4)); return { x: NE.sx * ((lonDeg * Math.PI) / 180) * kx + NE.ox, y: NE.sy * y + NE.oy }; };
+const visited = new Set(VISITED);
+const pins: { name: string; x: number; y: number; side: 'l' | 'r' }[] = [];
+const stepStop: number[] = [];
+items.forEach((it) => {
+  if (it.lat !== undefined) { const p = px(it.lat, it.lon!); pins.push({ name: it.title, x: p.x, y: p.y, side: 'r' }); }
+  stepStop.push(pins.length - 1);
+});
+const mapSvg = raw
+  .replace(/<svg[^>]*>/, '<svg class="rm-svg" viewBox="0 0 1000 445" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa" focusable="false">')
+  .replace(/<path d="([^"]*)" data-c="([A-Z]{2})"[^>]*\/>/g, (_m, d, c) => `<path d="${d}"${visited.has(c) ? ' class="v"' : ''}/>`)
+  .replace(/<\/svg>\s*$/, '');
 ---
-<div class="rs" data-rs>
-  <div class="rs-globe tour-globe">
-    <div class="scene scene-route" data-scene="route" data-step="0" data-stops={JSON.stringify(stops)} data-kinds={JSON.stringify(kinds)} data-visited={JSON.stringify(VISITED)} aria-hidden="true"><canvas></canvas></div>
+<div class="rs rm-on" data-rs data-pins={JSON.stringify(pins)} data-stepstop={JSON.stringify(stepStop)}>
+  <div class="rm-wrap">
+    <div class="rm" data-rm aria-hidden="true">
+      <Fragment set:html={mapSvg + '<g class="rm-fx"></g></svg>'} />
+    </div>
   </div>
   <ol class="rs-steps">
     {items.map((it, i) => (
@@ -41,23 +56,91 @@ const kinds = items.map((i) => i.kind);
 <script>
   const root = document.querySelector<HTMLElement>('[data-rs]');
   if (root) {
-    const scene = root.querySelector<HTMLElement>('[data-scene]')!;
+    const box = root.querySelector<HTMLElement>('[data-rm]')!;
+    const svg = box.querySelector<SVGSVGElement>('.rm-svg')!;
+    const fx = svg.querySelector<SVGGElement>('.rm-fx')!;
     const steps = Array.from(root.querySelectorAll<HTMLElement>('.rs-step'));
-    const globe = root.querySelector<HTMLElement>('.rs-globe')!;
+    const pins: { name: string; x: number; y: number; side: 'l' | 'r' }[] = JSON.parse(root.dataset.pins || '[]');
+    const stepStop: number[] = JSON.parse(root.dataset.stepstop || '[]');
+    const NS = 'http://www.w3.org/2000/svg';
+    const mk = (n: string, at: Record<string, string>) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); fx.appendChild(e); return e; };
+    // Tramos curvos (arco hacia arriba) entre paradas consecutivas
+    type Seg = { a: { x: number; y: number }; c: { x: number; y: number }; b: { x: number; y: number }; len: number; el: SVGPathElement };
+    const segs: Seg[] = [];
+    for (let i = 1; i < pins.length; i++) {
+      const a = pins[i - 1], b = pins[i];
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+      const c = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - len * 0.22 };
+      const el = mk('path', { class: 'rm-line', d: `M${a.x},${a.y} Q${c.x},${c.y} ${b.x},${b.y}`, pathLength: '1' }) as SVGPathElement;
+      segs.push({ a, c, b, len, el });
+    }
+    const pinEls = pins.map((p) => {
+      const g = mk('g', { class: 'rm-pin' });
+      const halo = document.createElementNS(NS, 'circle'); halo.setAttribute('class', 'halo');
+      const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('class', 'dot');
+      const t = document.createElementNS(NS, 'text'); t.textContent = p.name; t.setAttribute('text-anchor', p.side === 'l' ? 'end' : 'start');
+      g.append(halo, dot, t);
+      return { g, halo, dot, t, p };
+    });
+    const head = mk('circle', { class: 'rm-head' });
+    const pos = (P: number) => {
+      if (!segs.length) return { x: pins[0].x, y: pins[0].y };
+      const k = Math.min(Math.floor(P), segs.length - 1), f = Math.min(Math.max(P - k, 0), 1), s = segs[Math.max(k, 0)];
+      const u = 1 - f;
+      return { x: u * u * s.a.x + 2 * u * f * s.c.x + f * f * s.b.x, y: u * u * s.a.y + 2 * u * f * s.c.y + f * f * s.b.y };
+    };
+    const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    let P = 0, raf = 0;
+    const render = () => {
+      const r = box.clientWidth / Math.max(box.clientHeight, 1);
+      const c = pos(P);
+      const k = Math.min(Math.floor(P), Math.max(segs.length - 1, 0)), f = Math.min(Math.max(P - k, 0), 1);
+      const bump = segs[k] ? segs[k].len * 1.1 * Math.sin(Math.PI * f) : 0;
+      const w = Math.min(1000, Math.max(150, (r < 1.2 ? 120 : 190) + bump));
+      const h = w / r;
+      const x = Math.min(Math.max(c.x - w / 2, 0), 1000 - w), y = Math.min(Math.max(c.y - h / 2, -20), 445 - h + 20);
+      svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
+      const u = w / 100;
+      segs.forEach((s, i) => { s.el.style.strokeDashoffset = String(1 - Math.min(Math.max(P - i, 0), 1)); s.el.style.strokeWidth = String(0.45 * u); });
+      pinEls.forEach(({ g, halo, dot, t, p }, i) => {
+        const on = P >= i - 0.02;
+        g.style.opacity = on ? '1' : '0';
+        g.classList.toggle('now', Math.abs(P - i) < 0.3);
+        halo.setAttribute('cx', String(p.x)); halo.setAttribute('cy', String(p.y)); halo.setAttribute('r', String(1.9 * u));
+        dot.setAttribute('cx', String(p.x)); dot.setAttribute('cy', String(p.y)); dot.setAttribute('r', String(0.9 * u));
+        t.setAttribute('x', String(p.x + (p.side === 'l' ? -2.6 : 2.6) * u)); t.setAttribute('y', String(p.y + (i === 1 ? -1.8 : i === 2 ? 3.6 : 1.5) * u));
+        t.style.fontSize = String(2.6 * u) + 'px';
+      });
+      head.setAttribute('cx', String(c.x)); head.setAttribute('cy', String(c.y)); head.setAttribute('r', String(0.8 * u));
+      head.style.opacity = P > 0.01 && P < segs.length - 0.01 ? '1' : '0';
+    };
+    const go = (to: number) => {
+      cancelAnimationFrame(raf);
+      const from = P;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { P = to; render(); return; }
+      const dur = Math.min(2000, 700 + Math.abs(to - from) * 700), t0 = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min((now - t0) / dur, 1);
+        P = from + (to - from) * ease(t); render();
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    };
     const mq = matchMedia('(max-width: 900px)');
+    const wrap = root.querySelector<HTMLElement>('.rm-wrap')!;
     let cur = -1;
     const upd = () => {
-      const g = globe.getBoundingClientRect();
+      const g = wrap.getBoundingClientRect();
       const line = mq.matches ? g.bottom + 60 : innerHeight * 0.5;
       let idx = 0;
       steps.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) idx = i; });
       if (idx === cur) return;
       cur = idx;
-      scene.dataset.step = String(idx);
       steps.forEach((s, i) => s.classList.toggle('on', i === idx));
+      go(Math.max(stepStop[idx], 0));
     };
     addEventListener('scroll', upd, { passive: true });
-    addEventListener('resize', upd);
-    upd();
+    addEventListener('resize', () => render());
+    render(); upd();
   }
 </script>
