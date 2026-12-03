@@ -3,6 +3,7 @@
 // sigue en master; el globo y el cohete viven ahora en /ruta/.
 import Base from '../../layouts/Base.astro';
 import Room from '../../components/Room.astro';
+import { LOGOS } from '../../lib/logos';
 import RutaScroll from '../../components/RutaScroll.astro';
 import AskCv from '../../components/AskCv.astro';
 import { T, LANGS, EMAIL, CV, GAME_URL, LINKEDIN, GITHUB, PHONE, PHONE_TEL, type Lang } from '../../lib/content';
@@ -60,12 +61,24 @@ const PREVIEW: Record<string, string> = { 'ciclo-watches': '/img/ciclo/web-previ
     </section>
 
     <section id="contacto" class="blk contact-mini" aria-labelledby="contact-h">
-      <h2 class="sec" id="contact-h">{x.contact.title}</h2>
-      <p class="contact-line">
-        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-        <a href={PHONE_TEL}>{PHONE}</a>
-        <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub</a>
-      </p>
+      <div class="cm-card">
+        <div class="cm-text">
+          <h2 class="sec" id="contact-h">{x.contact.title}</h2>
+          <p class="cm-lede">{lang === 'en' ? 'A coffee or a call, whatever suits you best.' : 'Un café o una llamada, lo que te venga mejor.'}</p>
+        </div>
+        <ul class="cm-links">
+          {[['mail', `mailto:${EMAIL}`, EMAIL, false], ['phone', PHONE_TEL, PHONE, false], ['linkedin', LINKEDIN, 'LinkedIn', true], ['github', GITHUB, 'GitHub', true]].map(([id, href, label, ext]) => {
+            const g = LOGOS[id as string];
+            return (
+              <li><a href={href as string} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                {g.kind === 'brand' && <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={g.path} /></svg>}
+                {g.kind === 'glyph' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{g.paths.map((d) => <path d={d} />)}</svg>}
+                {g.kind === 'mono' && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="1.6" /><text x="12" y="15.6" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" font-family="system-ui, sans-serif">{g.text}</text></svg>}
+                <span>{label}</span>
+              </a></li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
 </Base>
