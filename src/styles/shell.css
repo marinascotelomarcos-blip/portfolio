@@ -1,6 +1,6 @@
 /* Rama change/forma-clara: portada con columna izquierda fija (índice) y contenido a la derecha. Reutiliza las variables de global.css. */
-.shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
-.side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 16px; padding: 22px 20px; border-right: 1px solid var(--rule); background: color-mix(in oklab, var(--bg-2) 70%, var(--bg)); overflow: hidden; z-index: 30; }
+.shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; max-width: 1240px; margin-inline: auto; }
+.side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 16px; padding: 22px 20px; background: transparent; overflow: hidden; z-index: 30; }
 .side-fig { display: block; align-self: center; height: min(30vh, 250px); }
 .side-fig img { height: 100%; width: auto; display: block; }
 .side-id b { display: block; font-size: 1.02rem; letter-spacing: -.01em; }
@@ -23,7 +23,7 @@
 .side-lang { color: var(--ink-2); text-decoration: none; font-size: .8rem; border: 1px solid var(--rule); border-radius: 999px; padding: 8px 14px; }
 .side-lang:hover { color: var(--ink); border-color: var(--teal); }
 
-.shell-main { min-width: 0; padding: clamp(28px, 4vw, 64px) clamp(20px, 5vw, 72px) 96px; max-width: 1000px; }
+.shell-main { min-width: 0; padding: clamp(28px, 4vw, 64px) clamp(20px, 4vw, 56px) 96px; }
 .shell-main .blk:first-child { margin-top: 0; }
 .shell-main .blk { margin-top: clamp(64px, 9vw, 120px); }
 .shell-main .ask { margin-top: clamp(64px, 9vw, 120px); max-width: none; }
@@ -92,3 +92,23 @@ section[id] { scroll-margin-top: 24px; }
 .pj-img .pv-mock { padding: clamp(18px, 4vw, 48px); gap: 12px; }
 .pj-img .pv-mock i { height: 18px; } .pj-img .pv-mock i.a { height: 24px; }
 @media (max-width: 720px) { .pj-img { aspect-ratio: 16 / 10; } }
+
+/* Retoques 2026-12-03 (tarde): menú integrado, contactos sin cajas, proyectos compactos */
+.side-nav a, .side-nav a:hover, .side-nav a.on { background: none; }
+.side-nav a.on { border-left-color: var(--teal); color: var(--teal-ink, var(--teal)); }
+.side-contacts { gap: 14px; }
+.side-contacts a { width: auto; height: auto; border: 0; border-radius: 0; background: none; padding: 2px; }
+.side-contacts a:hover { transform: none; }
+.side-mode { border: 0; width: 34px; height: 34px; }
+.side-lang { border: 0; padding: 6px 4px; }
+.side-cv { border-color: var(--rule); }
+.pj-compact { gap: 26px; }
+.pj-compact .pj { display: grid; grid-template-columns: 230px minmax(0, 1fr); column-gap: 22px; align-items: start; }
+.pj-compact .pj-img { grid-row: 1 / 6; aspect-ratio: 16 / 11; border-radius: 10px; }
+.pj-compact .pj h3 { margin: 0 0 4px; font-size: 1.15rem; }
+.pj-compact .pj p { font-size: .92rem; }
+.pj-compact .pj-phones { padding: 8px; gap: 6px; }
+.pj-compact .pj-phones img { border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
+.pj-compact .pv-mock { padding: 14px; gap: 7px; } .pj-compact .pv-mock i { height: 10px; } .pj-compact .pv-mock i.a { height: 13px; } .pj-compact .pv-mock small { display: none; }
+@media (max-width: 900px) { .shell { max-width: none; } .side { border-bottom: 1px solid var(--rule); } }
+@media (max-width: 640px) { .pj-compact .pj { grid-template-columns: 1fr; } .pj-compact .pj-img { grid-row: auto; margin-bottom: 12px; aspect-ratio: 16 / 9; } }

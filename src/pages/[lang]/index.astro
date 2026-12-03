@@ -18,15 +18,15 @@ const PREVIEW: Record<string, string> = { 'ciclo-watches': '/img/ciclo/web-previ
     <section id="sobre-mi" class="blk sobre-hero" aria-labelledby="about-h">
       <h1 class="display" id="about-h">{h.name}</h1>
       <p class="lede">{h.headline}</p>
-      {x.about.paras.map((p) => <p class="prose">{p}</p>)}
-      <p class="mono blk-more"><a href={`/${lang}/about/`}>{x.about.more} →</a></p>
+      <p class="prose">{x.hero.intro}</p>
+      <p class="prose">{x.about.paras[1]}</p>
     </section>
 
     {CHAT_VISIBLE && <AskCv lang={lang} />}
 
     <section id="projects" class="blk" aria-labelledby="proj-h">
       <h2 class="sec" id="proj-h">{x.projects.title}</h2>
-      <div class="pj-list">
+      <div class="pj-list pj-compact">
         {h.projects.filter((p) => !p.soon).map((p) => (
           <article class="pj">
             <a class="pj-img" href={`/${lang}/projects/${p.slug}/`} aria-label={p.name}>

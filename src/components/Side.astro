@@ -1,7 +1,7 @@
 ---
 // Columna izquierda fija (rama change/forma-clara): mi muñeco, el índice de la página, mis contactos en logos y el interruptor claro/oscuro.
 import { LOGOS } from '../lib/logos';
-import { EMAIL, CV, LINKEDIN, GITHUB, INSTAGRAM, type Lang } from '../lib/content';
+import { EMAIL, CV, LINKEDIN, GITHUB, INSTAGRAM, PHONE_TEL, type Lang } from '../lib/content';
 import { f, CHAT_VISIBLE } from '../lib/forma';
 interface Props { lang: Lang; path?: string }
 const { lang, path = '/' } = Astro.props;
@@ -20,6 +20,7 @@ const contacts = [
   { id: 'linkedin', href: LINKEDIN, ext: true },
   { id: 'github', href: GITHUB, ext: true },
   { id: 'mail', href: `mailto:${EMAIL}`, ext: false },
+  { id: 'phone', href: PHONE_TEL, ext: false },
   ...(INSTAGRAM ? [{ id: 'instagram', href: INSTAGRAM, ext: true }] : []),
 ];
 ---
