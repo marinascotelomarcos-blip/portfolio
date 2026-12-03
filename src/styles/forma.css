@@ -130,8 +130,8 @@ h2.sec#projects, .blk h2.sec#proj-h { margin-top: 0; }
 }
 
 /* Cuadro del asistente más largo */
-.ask-card .ask-log { min-height: clamp(380px, 52vh, 560px); max-height: clamp(460px, 68vh, 720px); padding: clamp(14px, 2vw, 22px); gap: 14px; }
+.ask-card .ask-log { min-height: clamp(285px, 39vh, 420px); max-height: clamp(345px, 51vh, 540px); padding: clamp(14px, 2vw, 22px); gap: 14px; }
 .ask-card .ask-msg .ask-bub { font-size: 1.02rem; }
 .ask-card .ask-form input { min-height: 54px; }
 .ask-card .ask-form .btn { min-height: 54px; }
-@media (max-width: 640px) { .ask-card .ask-log { min-height: 44vh; max-height: 70vh; } }
+@media (max-width: 640px) { .ask-card .ask-log { min-height: 33vh; max-height: 52vh; } }
