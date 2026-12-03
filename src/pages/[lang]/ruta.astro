@@ -11,7 +11,7 @@ const r = f(lang).ruta;
 ---
 <Base lang={lang} title={r.title} path="/ruta/" current="extra">
   <div class="wrap hero">
-    <p class="mono"><a href={`/${lang}/`}>← {r.back}</a></p>
+    <p class="backrow"><a class="backlink" href={`/${lang}/`}>← {lang === 'en' ? 'Back' : 'Volver'}</a></p>
     <h1 class="display">{r.title}</h1>
     <p class="lede">{r.lede}</p>
     <Route lang={lang} />

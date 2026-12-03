@@ -118,3 +118,57 @@ section[id] { scroll-margin-top: 24px; }
 .side-id { margin-bottom: 8px; }
 .sobre-hero .hero-grid { margin-top: 18px; }
 .sobre-hero .intro-seq .prose { margin-top: 14px; }
+
+
+/* ===== Retoques (tarde 2026-12-03, 2) ===== */
+/* Columna izquierda: algo menos de un tercio; contenido el resto */
+.shell { grid-template-columns: minmax(260px, 28%) minmax(0, 1fr); max-width: 1440px; }
+.side { padding: 40px 24px 24px; gap: 14px; justify-content: flex-start; }
+.side-photo { display: block; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 2px solid color-mix(in oklab, var(--teal) 50%, var(--rule)); margin-bottom: 14px; }
+.side-id b { font-size: 1.12rem; }
+/* Secciones separadas por una rayita; al pasar por encima cambian de color; la activa va en azul, sin caja ni línea lateral */
+.side-nav { margin-top: 8px; gap: 0; }
+.side-nav a, .side-nav a:hover, .side-nav a.on { background: none; border-left: 0; border-radius: 0; }
+.side-nav a { padding: 12px 2px; border-bottom: 1px solid var(--rule); font-size: 1rem; }
+.side-nav a:first-child { border-top: 1px solid var(--rule); }
+.side-nav a:hover { color: var(--teal-ink, var(--teal)); }
+.side-nav a.on { color: var(--teal-ink, var(--teal)); font-weight: 600; }
+/* Justo debajo de las secciones: CV, contactos y ajustes */
+.side-foot { margin-top: 10px; gap: 16px; }
+.side-cv { background: var(--teal); border-color: var(--teal); color: var(--on-teal); padding: 12px 14px; font-size: .95rem; }
+.side-cv:hover { filter: brightness(1.1); background: var(--teal); color: var(--on-teal); }
+.side-contacts { gap: 18px; }
+.side-contacts a { color: var(--ink); opacity: .85; padding: 0; }
+.side-contacts a:hover { color: var(--teal-ink, var(--teal)); opacity: 1; }
+.side-contacts svg { width: 26px; height: 26px; }
+.side-tools { justify-content: flex-start; gap: 14px; }
+.side-lang { color: var(--ink); }
+
+/* Fondo azul difuminado por TODA la pantalla (antes se cortaba a trozos en la columna de contenido) */
+.shell-main::before { display: none; }
+.bg-glow { background:
+  radial-gradient(70vmax 50vmax at 85% 0%, color-mix(in oklab, var(--teal) 22%, transparent), transparent 75%),
+  radial-gradient(60vmax 50vmax at 0% 100%, color-mix(in oklab, var(--teal) 18%, transparent), transparent 75%),
+  radial-gradient(60vmax 40vmax at 50% 50%, color-mix(in oklab, var(--teal) 8%, transparent), transparent 80%); }
+
+/* Contactos en tonos neutros (antes cada uno con el color de su marca) */
+.contact-tiles .tile { --c: var(--ink-2) !important; }
+.contact-tiles .tile:hover { --c: var(--teal) !important; }
+
+/* Enlaces a páginas propias: botones claros, y flecha de volver */
+.own-pages { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.own-pages .btn { border-color: var(--teal); }
+.pj-links a { border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; }
+.pj-links a:first-child { border-color: var(--teal); }
+.pj-links a:hover { border-color: var(--teal); background: color-mix(in oklab, var(--teal) 12%, transparent); }
+.backrow { margin: 0 0 18px; }
+.backlink { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: .9rem; }
+.backlink:hover { border-color: var(--teal); color: var(--teal-ink, var(--teal)); }
+
+/* La Tierra de la ruta: más grande, sin recortes y con vida */
+.rs { --gh: clamp(300px, 34vw, 470px); }
+.rs-globe .scene-route { -webkit-mask-image: none; mask-image: none; overflow: visible; }
+.rs-globe .scene-route canvas { overflow: visible; }
+@media (prefers-reduced-motion: no-preference) { .rs-globe .scene-route { animation: rsFloat 7s ease-in-out infinite; } }
+@keyframes rsFloat { 0%, 100% { transform: translateY(-8px); } 50% { transform: translateY(8px); } }
+@media (max-width: 900px) { .shell { grid-template-columns: 1fr; } .side-photo { width: 52px; height: 52px; margin: 0 10px 0 0; } .side-id { display: flex; align-items: center; } .side-nav a { border: 0 !important; } .side-contacts svg { width: 22px; height: 22px; } }

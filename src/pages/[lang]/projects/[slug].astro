@@ -24,6 +24,7 @@ const CICLO_REPO = 'https://github.com/marinascotelomarcos-blip/ciclo-watches';
 ---
 <Base lang={lang} title={page.title} description={page.lede} path={`/projects/${slug}/`} current="projects">
   <div class="wrap hero">
+    <p class="backrow"><a class="backlink" href={`/${lang}/`}>← {lang === 'en' ? 'Back' : 'Volver'}</a></p>
     <div class:list={['case-head', isCiclo && 'ciclo-head', !isCV && !isCiclo && 'solo-head']}>
       <div>
         <h1 class="display">{page.title}</h1>

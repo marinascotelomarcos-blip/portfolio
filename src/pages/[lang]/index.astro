@@ -58,14 +58,13 @@ const PREVIEW: Record<string, string> = { 'ciclo-watches': '/img/ciclo/web-previ
       <h2 class="sec" id="ruta-h">{x.nav.route}</h2>
       <p class="prose">{x.ruta.lede}</p>
       <RutaScroll lang={lang} />
-      <p class="mono blk-more"><a href={`/${lang}/ruta/`}>{x.contact.route} →</a></p>
+      <p class="actions own-pages"><a class="btn" href={`/${lang}/ruta/`}>{x.contact.route} →</a></p>
     </section>
 
     <section id="contacto" class="blk contact-blk" aria-labelledby="contact-h">
       <h2 class="sec" id="contact-h">{x.contact.title}</h2>
       <p class="prose">{x.contact.lede}</p>
       <ContactLinks lang={lang} big />
-      <p class="actions"><a class="btn primary" href={CV} target="_blank" rel="noopener">{x.contact.cv}</a></p>
-      <p class="mono blk-more"><a href={`/${lang}/about/`}>{x.contact.tools}</a></p>
+      <p class="actions own-pages"><a class="btn" href={`/${lang}/about/`}>{x.contact.tools} →</a><a class="btn" href={`/${lang}/ruta/`}>{x.contact.route} →</a></p>
     </section>
 </Base>

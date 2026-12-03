@@ -19,7 +19,7 @@ const x2 = f(lang);
   <div class="wrap hero">
     <div class="about-head">
       <div>
-        <p class="mono"><a href={`/${lang}/#sobre-mi`}>← {x2.about.title}</a></p>
+        <p class="backrow"><a class="backlink" href={`/${lang}/`}>← {lang === 'en' ? 'Back' : 'Volver'}</a></p>
         <h1 class="display">{x2.about.more}</h1>
         <p class="lede">{a.lede}</p>
       </div>

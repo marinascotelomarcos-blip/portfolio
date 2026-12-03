@@ -11,6 +11,7 @@ const cap = lang === 'en' ? 'Drag the globe · A Coruña, Spain' : 'Arrastra el 
 ---
 <Base lang={lang} title={c.title} path="/contact/" current="contact">
   <div class="wrap hero">
+    <p class="backrow"><a class="backlink" href={`/${lang}/`}>← {lang === 'en' ? 'Back' : 'Volver'}</a></p>
     <p class="cx-status mono"><i></i>{status}</p>
     <h1 class="display" style="margin-top:18px">{c.title}</h1>
     <p class="lede" style="max-width:34ch">{c.lede}</p>
