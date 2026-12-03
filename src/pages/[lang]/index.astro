@@ -2,6 +2,7 @@
 // Portada de una sola página (rama change/forma-clara). La versión anterior (sala 3D + ruta + cohete + cierre)
 // sigue en master; el globo y el cohete viven ahora en /ruta/.
 import Base from '../../layouts/Base.astro';
+import Room from '../../components/Room.astro';
 import RutaScroll from '../../components/RutaScroll.astro';
 import AskCv from '../../components/AskCv.astro';
 import ContactLinks from '../../components/ContactLinks.astro';
@@ -17,9 +18,14 @@ const PREVIEW: Record<string, string> = { 'ciclo-watches': '/img/ciclo/web-previ
 <Base lang={lang} path="/" current="home" shell>
     <section id="sobre-mi" class="blk sobre-hero" aria-labelledby="about-h">
       <h1 class="display" id="about-h">{h.name}</h1>
-      <p class="lede">{h.headline}</p>
-      <p class="prose">{x.hero.intro}</p>
-      <p class="prose">{x.about.paras[1]}</p>
+      <div class="hero-grid">
+        <div class="intro-seq">
+          <p class="lede">{h.headline}</p>
+          <p class="intro">{x.hero.intro}</p>
+          <p class="prose">{x.about.paras[1]}</p>
+        </div>
+        <Room lang={lang} />
+      </div>
     </section>
 
     {CHAT_VISIBLE && <AskCv lang={lang} />}

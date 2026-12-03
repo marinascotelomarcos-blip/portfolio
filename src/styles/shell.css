@@ -112,3 +112,9 @@ section[id] { scroll-margin-top: 24px; }
 .pj-compact .pv-mock { padding: 14px; gap: 7px; } .pj-compact .pv-mock i { height: 10px; } .pj-compact .pv-mock i.a { height: 13px; } .pj-compact .pv-mock small { display: none; }
 @media (max-width: 900px) { .shell { max-width: none; } .side { border-bottom: 1px solid var(--rule); } }
 @media (max-width: 640px) { .pj-compact .pj { grid-template-columns: 1fr; } .pj-compact .pj-img { grid-row: auto; margin-bottom: 12px; aspect-ratio: 16 / 9; } }
+
+/* El muñeco vuelve a la portada, dentro de la sala 3D con los proyectos alrededor (decisión de Marcos 2026-12-03). */
+.side { padding-top: 56px; }
+.side-id { margin-bottom: 8px; }
+.sobre-hero .hero-grid { margin-top: 18px; }
+.sobre-hero .intro-seq .prose { margin-top: 14px; }
