@@ -64,9 +64,20 @@ const contacts = [
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.side-nav a[data-spy]'));
   const targets = links.map((a) => document.getElementById(a.dataset.spy!)).filter(Boolean) as HTMLElement[];
   if (targets.length) {
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.dataset.spy === e.target.id)); });
-    }, { rootMargin: '-35% 0px -55% 0px' });
-    targets.forEach((t) => io.observe(t));
+    let cur = '';
+    const spy = () => {
+      const line = innerHeight * 0.4;
+      let id = targets[0].id;
+      targets.forEach((t) => { if (t.getBoundingClientRect().top <= line) id = t.id; });
+      if (id === cur) return;
+      cur = id;
+      links.forEach((a) => {
+        const on = a.dataset.spy === id;
+        a.classList.toggle('on', on);
+        if (on) { const n = a.parentElement as HTMLElement; if (n && n.scrollWidth > n.clientWidth) n.scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' }); }
+      });
+    };
+    addEventListener('scroll', spy, { passive: true });
+    spy();
   }
 </script>
