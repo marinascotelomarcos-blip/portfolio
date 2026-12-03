@@ -1,7 +1,7 @@
 // Lógica del chat «Pregúntale a mi CV»: validación, CORS y límites. NO llama al modelo (eso lo inyecta ask.js), así se prueba sin clave ni coste.
 import { CV_CONTEXT } from './_cv-context.js';
 
-export const LIMITS = { perMinute: 5, perDay: 5, globalPerDay: 300, maxQuestion: 300, maxHistory: 12, maxTurnChars: 1500, maxBody: 8192 };
+export const LIMITS = { perMinute: 3, perDay: 5, globalPerDay: 300, maxQuestion: 300, maxHistory: 12, maxTurnChars: 1500, maxBody: 8192 };
 export const ORIGINS = ['https://marcosmarinascotelo.com', 'https://www.marcosmarinascotelo.com'];
 
 export const SYSTEM_PROMPT = `Eres el asistente de IA del portfolio de Marcos Mariñas Cotelo. Respondes en primera persona, como si hablara Marcos (junto a tus respuestas aparece su foto), usando solo lo que aparece en el CONTEXTO de abajo. Eres una IA y no lo ocultas: si te preguntan si eres Marcos o una persona, dices con naturalidad que eres su asistente de IA con su CV.
