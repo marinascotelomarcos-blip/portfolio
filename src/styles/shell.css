@@ -70,3 +70,25 @@ section[id] { scroll-margin-top: 24px; }
   .rs-globe { top: 156px; z-index: 2; background: linear-gradient(var(--bg) 85%, transparent); }
   .rs-step { min-height: 26vh; }
 }
+
+.side-cv { display: block; text-align: center; padding: 10px 14px; border: 1px solid var(--ink); border-radius: 8px; color: var(--ink); text-decoration: none; font-size: .88rem; font-weight: 560; }
+.side-cv:hover { background: var(--ink); color: var(--bg); }
+
+/* Proyectos: imagen grande a todo el ancho, texto sobrio debajo (referencia: la web de Ignacio) */
+.pj-list { display: grid; gap: clamp(44px, 6vw, 72px); margin-top: 24px; }
+.pj h3 { margin: 18px 0 6px; font-size: 1.35rem; }
+.pj p { margin: 0 0 6px; color: var(--ink-2); max-width: 62ch; }
+.pj-meta { font-size: .75rem; }
+.pj-meta .state { color: var(--teal-ink, var(--teal)); } .pj-meta .state.priv { color: var(--warn); }
+.pj-links { display: flex; gap: 18px; font-size: .8rem; margin-top: 8px; }
+.pj-links a { color: var(--teal-ink, var(--teal)); text-decoration: none; border-bottom: 1px solid transparent; }
+.pj-links a:hover { border-bottom-color: currentColor; }
+.pj-img { position: relative; display: block; aspect-ratio: 16 / 8.5; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; background: color-mix(in oklab, var(--teal) 8%, var(--bg)); transition: border-color .2s; }
+.pj-img:hover { border-color: var(--teal); }
+.pj-shot { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.pj-phones { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: clamp(10px, 2.5vw, 28px); padding: 18px; background: linear-gradient(135deg, #1f6f3a, #2f8a4d); }
+.pj-phones img { height: 100%; width: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); display: block; }
+.pj-phones img:nth-child(2) { height: 108%; margin-top: 12%; }
+.pj-img .pv-mock { padding: clamp(18px, 4vw, 48px); gap: 12px; }
+.pj-img .pv-mock i { height: 18px; } .pj-img .pv-mock i.a { height: 24px; }
+@media (max-width: 720px) { .pj-img { aspect-ratio: 16 / 10; } }

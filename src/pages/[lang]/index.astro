@@ -5,14 +5,14 @@ import Base from '../../layouts/Base.astro';
 import RutaScroll from '../../components/RutaScroll.astro';
 import AskCv from '../../components/AskCv.astro';
 import ContactLinks from '../../components/ContactLinks.astro';
-import { T, LANGS, EMAIL, CV, type Lang } from '../../lib/content';
+import { T, LANGS, EMAIL, CV, GAME_URL, type Lang } from '../../lib/content';
 import { f, CHAT_VISIBLE } from '../../lib/forma';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const h = T[lang].home;
 const a = T[lang].about;
 const x = f(lang);
-const PREVIEW: Record<string, string> = { 'cinco-vidas': '/img/cv-table.jpg', 'ciclo-watches': '/img/ciclo/web-preview.jpg' };
+const PREVIEW: Record<string, string> = { 'ciclo-watches': '/img/ciclo/web-preview.jpg' };
 ---
 <Base lang={lang} path="/" current="home" shell>
     <section id="sobre-mi" class="blk sobre-hero" aria-labelledby="about-h">
@@ -26,23 +26,24 @@ const PREVIEW: Record<string, string> = { 'cinco-vidas': '/img/cv-table.jpg', 'c
 
     <section id="projects" class="blk" aria-labelledby="proj-h">
       <h2 class="sec" id="proj-h">{x.projects.title}</h2>
-      <div class="pv-grid">
+      <div class="pj-list">
         {h.projects.filter((p) => !p.soon).map((p) => (
-          <a class="pv" href={`/${lang}/projects/${p.slug}/`}>
-            <div class="pv-img">
-              {p.slug === 'dashboard'
+          <article class="pj">
+            <a class="pj-img" href={`/${lang}/projects/${p.slug}/`} aria-label={p.name}>
+              {p.slug === 'cinco-vidas'
+                ? <div class="pj-phones"><img src="/img/cv-home.jpg" alt="" loading="lazy" /><img src="/img/cv-table.jpg" alt="" loading="lazy" /><img src="/img/cv-games.jpg" alt="" loading="lazy" /></div>
+                : p.slug === 'dashboard'
                 ? <div class="pv-mock" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><small>{lang === 'en' ? 'Sketch with invented data' : 'Esquema con datos inventados'}</small></div>
-                : <img src={PREVIEW[p.slug]} alt="" loading="lazy" style={p.slug === 'cinco-vidas' ? 'object-position:center 78%' : undefined} />}
-            </div>
-            <div class="pv-body">
-              <h3>{p.name}<span class="go" aria-hidden="true">→</span></h3>
-              <p>{p.line}</p>
-              <div class="pv-meta mono">
-                <span class:list={['state', p.slug === 'dashboard' && 'priv']}>{p.status}</span>
-                <span class="muted">{p.since}</span>
-              </div>
-            </div>
-          </a>
+                : <img class="pj-shot" src={PREVIEW[p.slug]} alt="" loading="lazy" />}
+            </a>
+            <h3>{p.name}</h3>
+            <p>{p.line}</p>
+            <p class="pj-meta mono"><span class:list={['state', p.slug === 'dashboard' && 'priv']}>{p.status}</span> · <span class="muted">{p.since}</span></p>
+            <p class="pj-links mono">
+              <a href={`/${lang}/projects/${p.slug}/`}>{lang === 'en' ? 'Case' : 'Ver proyecto'} →</a>
+              {p.slug === 'cinco-vidas' && <a href={GAME_URL} target="_blank" rel="noopener noreferrer">{lang === 'en' ? 'Play' : 'Jugar'} ↗</a>}
+            </p>
+          </article>
         ))}
       </div>
     </section>
