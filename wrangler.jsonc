@@ -1,0 +1,7 @@
+{
+  "name": "mmc-portfolio",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "kv_namespaces": [{ "binding": "CHAT_KV", "id": "e65ce865f6e84dc19d80cb906d833ac2" }]
+}
