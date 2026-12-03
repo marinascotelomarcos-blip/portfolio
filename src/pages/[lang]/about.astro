@@ -5,6 +5,7 @@ import Credentials from '../../components/Credentials.astro';
 import InventoryLab from '../../components/InventoryLab.astro';
 import MethodDemos from '../../components/MethodDemos.astro';
 import { T, LANGS, type Lang } from '../../lib/content';
+import { f } from '../../lib/forma';
 import { TOOL_IDS, METHOD_IDS } from '../../lib/logos';
 import { ABOUTX } from '../../lib/aboutx';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
@@ -12,12 +13,14 @@ const lang = Astro.params.lang as Lang;
 const a = T[lang].about;
 const x = ABOUTX[lang];
 const e = T[lang].eng;
+const x2 = f(lang);
 ---
-<Base lang={lang} title={a.title} path="/about/" current="about">
+<Base lang={lang} title={x2.about.more} path="/about/" current="about">
   <div class="wrap hero">
     <div class="about-head">
       <div>
-        <h1 class="display">{a.title}</h1>
+        <p class="mono"><a href={`/${lang}/#sobre-mi`}>← {x2.about.title}</a></p>
+        <h1 class="display">{x2.about.more}</h1>
         <p class="lede">{a.lede}</p>
       </div>
     </div>
@@ -35,28 +38,6 @@ const e = T[lang].eng;
         </div>
       </details>
     </section>
-
-    <h2 class="sec">{a.storyTitle}</h2>
-    <ol class="story">{a.story.map((p, i) => <li><span class="mono num tnum">{String(i + 1).padStart(2, '0')}</span><p>{p}</p></li>)}</ol>
-
-    <div class="tl-grid">
-      <section>
-        <h2 class="sec">{x.work}</h2>
-        <ul class="tl work">
-          {a.exp.map((e) => (
-            <li><span class="when mono tnum">{e.when}</span><b>{e.role}</b><span class="org">{e.org}</span><p>{e.what}</p></li>
-          ))}
-        </ul>
-      </section>
-      <section>
-        <h2 class="sec">{x.study}</h2>
-        <ul class="tl study">
-          {a.edu.map((e) => (
-            <li><span class="when mono tnum">{e.when}</span><b>{e.title}</b><span class="org">{e.org}</span></li>
-          ))}
-        </ul>
-      </section>
-    </div>
 
     <Credentials lang={lang} />
 

@@ -1,0 +1,77 @@
+---
+import { f, CHAT_ENDPOINT, CHAT_PREVIEW } from '../lib/forma';
+import { EMAIL, CV, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = f(lang).chat;
+const connected = Boolean(CHAT_ENDPOINT);
+const msgs = { rate: c.rate, day: c.day, fail: c.fail, tooLong: c.tooLong, thinking: c.thinking, you: c.you, bot: c.bot, offline: c.offline };
+---
+<section class="ask" id="pregunta" aria-labelledby="ask-h" data-ask data-endpoint={CHAT_ENDPOINT} data-lang={lang} data-msgs={JSON.stringify(msgs)}>
+  <div class="ask-head">
+    <div>
+      <p class="mono ask-kicker">{c.kicker}</p>
+      <h2 class="sec" id="ask-h">{c.title}</h2>
+    </div>
+    <button class="ask-clear mono" type="button" data-ask-clear>{c.clear}</button>
+  </div>
+  <p class="ask-note">{c.note}</p>
+  {!connected && CHAT_PREVIEW && <p class="ask-preview mono" role="note">{c.preview}</p>}
+  <div class="ask-log" role="log" aria-live="polite" data-ask-log>
+    <p class="ask-msg bot"><span class="mono ask-who">{c.bot}</span>{c.greet}</p>
+  </div>
+  <form class="ask-form" data-ask-form autocomplete="off">
+    <label class="sr" for="ask-q">{c.placeholder}</label>
+    <input id="ask-q" name="q" type="text" maxlength="300" placeholder={c.placeholder} required data-ask-input />
+    <button class="btn primary" type="submit" data-ask-send>{c.send}</button>
+  </form>
+  <p class="ask-limits mono">{c.limits}</p>
+  <noscript><p class="ask-note">{c.offline} <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a href={CV}>CV</a></p></noscript>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ask]');
+  if (root) {
+    const endpoint = root.dataset.endpoint || '';
+    const lang = root.dataset.lang || 'es';
+    const m = JSON.parse(root.dataset.msgs || '{}') as Record<string, string>;
+    const log = root.querySelector<HTMLElement>('[data-ask-log]')!;
+    const form = root.querySelector<HTMLFormElement>('[data-ask-form]')!;
+    const input = root.querySelector<HTMLInputElement>('[data-ask-input]')!;
+    const send = root.querySelector<HTMLButtonElement>('[data-ask-send]')!;
+    const greet = log.innerHTML;
+    // Historial corto: solo lo que se manda al servidor (las últimas 6 vueltas)
+    let history: { role: 'user' | 'assistant'; content: string }[] = [];
+    const add = (who: 'you' | 'bot', text: string, kind = '') => {
+      const p = document.createElement('p');
+      p.className = `ask-msg ${who} ${kind}`.trim();
+      const w = document.createElement('span'); w.className = 'mono ask-who'; w.textContent = who === 'you' ? m.you : m.bot;
+      p.append(w, document.createTextNode(text)); // textContent: nunca HTML del modelo
+      log.append(p); log.scrollTop = log.scrollHeight; return p;
+    };
+    root.querySelector('[data-ask-clear]')?.addEventListener('click', () => { history = []; log.innerHTML = greet; input.value = ''; input.focus(); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      if (q.length > 300) { add('bot', m.tooLong, 'err'); return; }
+      add('you', q); input.value = '';
+      if (!endpoint) { add('bot', m.offline, 'err'); return; } // sin backend: lo dice claro, nada se inventa
+      send.disabled = true;
+      const wait = add('bot', m.thinking, 'wait');
+      try {
+        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ q, history: history.slice(-12), lang }) });
+        wait.remove();
+        if (r.status === 429) { const j = await r.json().catch(() => ({})); add('bot', j.scope === 'day' ? m.day : m.rate, 'err'); return; }
+        if (!r.ok) { add('bot', m.fail, 'err'); return; }
+        const j = await r.json();
+        const a = String(j.answer || '').slice(0, 1500);
+        if (!a) { add('bot', m.fail, 'err'); return; }
+        add('bot', a);
+        history.push({ role: 'user', content: q }, { role: 'assistant', content: a });
+      } catch { wait.remove(); add('bot', m.fail, 'err'); }
+      finally { send.disabled = false; input.focus(); }
+    });
+  }
+</script>

@@ -1,21 +1,26 @@
 ---
+// Portada de una sola página (rama change/forma-clara). La versión anterior (sala 3D + ruta + cohete + cierre)
+// sigue en master; el globo y el cohete viven ahora en /ruta/.
 import Base from '../../layouts/Base.astro';
 import Room from '../../components/Room.astro';
-import Route from '../../components/Route.astro';
+import AskCv from '../../components/AskCv.astro';
+import ContactLinks from '../../components/ContactLinks.astro';
 import { T, LANGS, EMAIL, CV, LINKEDIN, type Lang } from '../../lib/content';
+import { f, CHAT_VISIBLE } from '../../lib/forma';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const h = T[lang].home;
-const ab = T[lang].about;
-const nav = T[lang].nav;
+const a = T[lang].about;
+const x = f(lang);
 ---
 <Base lang={lang} path="/" current="home">
   <div class="wrap hero">
+    <p class="cx-status hero-status mono"><i></i>{x.hero.status}</p>
     <h1 class="display">{h.name}</h1>
     <div class="hero-grid">
       <div class="intro-seq">
         <p class="lede">{h.headline}</p>
-        <p class="intro">{h.intro}</p>
+        <p class="intro">{x.hero.intro}</p>
         <div class="actions hero-actions">
           <a class="btn" href={`mailto:${EMAIL}`}>{h.write}</a>
           <a class="icon-btn" href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4V21H3V9.75zM9.5 9.75h3.8v1.6h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.55 4.77 5.87V21h-4v-5.1c0-1.22-.02-2.78-1.8-2.78-1.8 0-2.08 1.35-2.08 2.7V21h-4V9.75z"/></svg></a>
@@ -25,22 +30,38 @@ const nav = T[lang].nav;
       <Room lang={lang} />
     </div>
 
-    <h2 class="sec" id="projects">{h.projectsTitle}</h2>
-    <ul class="ledger">
-      {h.projects.filter((p) => !p.soon).map((p) => (
-        <li style="display:contents">
-          {p.soon ? (
-            <div class="row soon">
-              <div>
-                <h3>{p.name}</h3>
-                <p>{p.line}</p>
-              </div>
-              <div class="meta mono">
-                <span class="state wip">{p.status}</span>
-                <span class="muted">{p.since}</span>
-              </div>
-            </div>
-          ) : (
+    <section id="sobre-mi" class="blk" aria-labelledby="about-h">
+      <h2 class="sec" id="about-h">{x.about.title}</h2>
+      {x.about.paras.map((p) => <p class="prose">{p}</p>)}
+      <ul class="eng-chips">{x.about.tags.map((t) => <li class="mono">{t}</li>)}</ul>
+      <p class="mono blk-more"><a href={`/${lang}/about/`}>{x.about.more} →</a></p>
+    </section>
+
+    {CHAT_VISIBLE && <AskCv lang={lang} />}
+
+    <section id="experiencia" class="blk" aria-labelledby="exp-h">
+      <h2 class="sec" id="exp-h">{x.exp.title}</h2>
+      <div class="tl-grid">
+        <div>
+          <h3 class="mono eng-sub">{x.exp.work}</h3>
+          <ul class="tl work">
+            {a.exp.map((e) => <li><span class="when mono tnum">{e.when}</span><b>{e.role}</b><span class="org">{e.org}</span><p>{e.what}</p></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 class="mono eng-sub">{x.exp.study}</h3>
+          <ul class="tl study">
+            {a.edu.map((e) => <li><span class="when mono tnum">{e.when}</span><b>{e.title}</b><span class="org">{e.org}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="blk" aria-labelledby="proj-h">
+      <h2 class="sec" id="proj-h">{x.projects.title}</h2>
+      <ul class="ledger">
+        {h.projects.filter((p) => !p.soon).map((p) => (
+          <li style="display:contents">
             <a class="row" href={`/${lang}/projects/${p.slug}/`}>
               <div>
                 <h3>{p.name}<span class="go" aria-hidden="true">→</span></h3>
@@ -51,64 +72,17 @@ const nav = T[lang].nav;
                 <span class="muted">{p.since}</span>
               </div>
             </a>
-          )}
-        </li>
-      ))}
-    </ul>
-
-    <h2 class="sec" id="route">{h.routeTitle}</h2>
-    <Route lang={lang} />
-
-    <div class="finale">
-      <div class="space-stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <section class="space" id="space" aria-labelledby="space-h">
-      <div class="space-in">
-        <div class="space-stage" aria-hidden="true">
-          <div class="planet"><i class="pl-bands"></i><i class="pl-ring"></i><i class="pl-shade"></i></div>
-        </div>
-        <p class="mono space-kind">{lang === 'en' ? 'Countdown' : 'Cuenta atrás'}</p>
-        <h2 id="space-h">{h.routeNext.headline}</h2>
-        <p class="space-lede">{h.routeNext.lede}</p>
-        <div class="space-count"><b class="tnum" data-days data-done={h.routeNext.now}>0</b><span class="mono">{h.routeNext.days}</span></div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
 
-    <section class="close hb">
-      <div class="hb-copy">
-        <h2>{h.closeTitle}</h2>
-        <p>{h.closeText}</p>
-      </div>
-      <div class="hb-links">
-        <span class="hb-pad" aria-hidden="true"><i></i><i></i></span>
-        <a class="hb-row main" href={`mailto:${EMAIL}`}><span class="mono">01</span><b>{h.write}</b><small>{EMAIL}</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>
-        <a class="hb-row" href={LINKEDIN} target="_blank" rel="noopener noreferrer"><span class="mono">02</span><b>LinkedIn</b><small>marcos-mariñas-cotelo</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>
-        <a class="hb-row" href={CV} target="_blank" rel="noopener"><span class="mono">03</span><b>{h.cv}</b><small>PDF</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" /></svg></a>
-      </div>
-      <a class="hb-next" href={`/${lang}/about/`}>
-        <span class="mono">{lang === 'en' ? 'Next page' : 'Siguiente página'}</span>
-        <b>{nav.about}</b>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-      </a>
-      <span class="hb-mark" aria-hidden="true">MMC</span>
+    <section id="contacto" class="blk contact-blk" aria-labelledby="contact-h">
+      <h2 class="sec" id="contact-h">{x.contact.title}</h2>
+      <p class="prose">{x.contact.lede}</p>
+      <ContactLinks lang={lang} big />
+      <p class="actions"><a class="btn primary" href={CV} target="_blank" rel="noopener">{x.contact.cv}</a></p>
+      <p class="mono blk-more"><span class="muted">{x.contact.extras}:</span> <a href={`/${lang}/about/`}>{x.contact.tools}</a> · <a href={`/${lang}/ruta/`}>{x.contact.route}</a></p>
     </section>
-    </div>
   </div>
-
-<script>
-  const dEl = document.querySelector<HTMLElement>('[data-days]');
-  if (dEl) {
-    const left = Math.max(0, Math.ceil((new Date(2027, 0, 1).getTime() - Date.now()) / 86400000));
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    dEl.textContent = String(left);
-    new IntersectionObserver((es, io) => {
-      if (!es[0].isIntersecting) return;
-      io.disconnect();
-      if (left === 0) { dEl.textContent = dEl.dataset.done || ''; return; }
-      if (reduce) return;
-      const t0 = performance.now();
-      const step = (t: number) => { const k = Math.min(1, (t - t0) / 1600); dEl.textContent = String(Math.round(left * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    }, { threshold: 0.4 }).observe(dEl);
-  }
-</script>
 </Base>

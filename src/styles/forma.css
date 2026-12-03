@@ -1,0 +1,63 @@
+/* Rama change/forma-clara: solo estructura y orden. Usa las variables y la identidad que ya existen (teal, modos claro/oscuro, tipografía). */
+
+/* Navegación de una sola página: pegada arriba, saltos suaves y anclas que no quedan tapadas */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Fondo de la cabecera a todo el ancho (con el truco del box-shadow: el fondo del propio .wrap acababa cortado a la derecha) */
+header.top { position: sticky; top: 0; z-index: 40; background: color-mix(in oklab, var(--bg) 90%, transparent); box-shadow: 0 0 0 100vmax color-mix(in oklab, var(--bg) 90%, transparent); clip-path: inset(0 -100vmax); }
+section[id], h2.sec[id] { scroll-margin-top: 76px; }
+header.top nav { display: flex; align-items: center; gap: clamp(10px, 2vw, 22px); flex-wrap: wrap; justify-content: flex-end; }
+header.top nav a { text-decoration: none; color: var(--ink-2); font-size: 0.92rem; padding: 6px 2px; min-height: 36px; display: inline-flex; align-items: center; }
+header.top nav a:hover { color: var(--ink); }
+header.top nav a.nav-cta { border: 1px solid var(--teal); background: var(--teal); color: var(--on-teal); border-radius: 999px; padding: 7px 16px; font-weight: 560; }
+header.top nav a.nav-cta:hover { filter: brightness(1.1); color: var(--on-teal); }
+@media (max-width: 640px) {
+  header.top nav { flex-wrap: nowrap; gap: 6px; width: 100%; justify-content: space-between; }
+  header.top nav a { font-size: 0.78rem; white-space: nowrap; padding: 6px 0; }
+  header.top nav a.nav-cta { padding: 5px 10px; }
+}
+
+/* Bloques de la portada */
+.blk { margin-top: clamp(44px, 6vw, 84px); }
+.blk .sec { margin-top: 0; }
+.blk .prose + .prose { margin-top: 0.9em; }
+.blk-more { margin-top: 18px; font-size: 0.85rem; }
+.blk-more a { color: var(--teal-ink, var(--teal)); }
+.contact-blk .actions { margin-top: 22px; }
+.contact-blk .contact-tiles { margin-top: 20px; }
+h2.sec#projects, .blk h2.sec#proj-h { margin-top: 0; }
+
+/* Pregúntale a mi CV */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ask { margin-top: clamp(44px, 6vw, 84px); max-width: 760px; }
+.ask-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.ask-head .sec { margin-top: 4px; }
+.ask-kicker { color: var(--ink-2); font-size: 0.75rem; letter-spacing: .08em; text-transform: uppercase; }
+.ask-clear { background: none; border: 1px solid var(--rule); color: var(--ink-2); border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; font-size: 0.78rem; }
+.ask-clear:hover { border-color: var(--teal); color: var(--ink); }
+.ask-note { color: var(--ink-2); margin-top: 10px; max-width: 60ch; }
+.ask-preview { margin-top: 12px; padding: 8px 12px; border: 1px dashed var(--warn); border-radius: 8px; color: var(--warn); font-size: 0.78rem; }
+.ask-log { margin-top: 16px; border: 1px solid var(--rule); border-radius: 12px; background: color-mix(in oklab, var(--bg-2) 70%, transparent); padding: 14px; max-height: 340px; min-height: 96px; overflow-y: auto; display: grid; gap: 10px; align-content: start; }
+.ask-msg { padding: 10px 12px; border-radius: 10px; max-width: 92%; line-height: 1.5; }
+.ask-msg .ask-who { display: block; font-size: 0.68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 2px; }
+.ask-msg.bot { background: var(--bg); border: 1px solid var(--rule); justify-self: start; }
+.ask-msg.you { background: color-mix(in oklab, var(--teal) 16%, var(--bg)); border: 1px solid color-mix(in oklab, var(--teal) 40%, var(--rule)); justify-self: end; }
+.ask-msg.err { border-color: var(--warn); }
+.ask-msg.wait { opacity: .7; }
+.ask-form { display: flex; gap: 10px; margin-top: 12px; }
+.ask-form input { flex: 1; min-width: 0; min-height: 46px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 16px; }
+.ask-form input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-color: var(--teal); }
+.ask-form .btn { min-height: 46px; }
+.ask-form .btn:disabled { opacity: .55; cursor: wait; }
+.ask-limits { margin-top: 10px; color: var(--ink-2); font-size: 0.75rem; }
+@media (max-width: 520px) { .ask-form { flex-direction: column; } .ask-msg { max-width: 100%; } }
+
+/* Héroe: en escritorio el personaje (más alto que su sala) sobresalía y tapaba la «o» de «Cotelo». Se ajusta su tamaño para que quepa dentro de la sala:
+   alto de la figura ≈ 3,03 × su ancho; sala = clamp(480px, 44vw, 600px); hueco por abajo = 112px. */
+@media (min-width: 900px) {
+  .stage-fig { width: clamp(112px, 10.6vw, 152px); bottom: 112px; }
+  .stage-fig .fig-tag { bottom: -128px; }
+}
+
+/* La etiqueta de disponibilidad sube un poco para que los botones del héroe sigan a la vista sin hacer scroll (pantalla de 850px de alto) */
+@media (min-width: 900px) { .hero-status { margin-top: -38px; } }

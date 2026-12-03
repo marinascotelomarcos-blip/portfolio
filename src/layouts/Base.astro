@@ -1,13 +1,19 @@
 ---
 import '../styles/global.css';
 import '../styles/extras.css';
+import '../styles/forma.css';
 import Backdrop from '../components/Backdrop.astro';
 import Ticker from '../components/Ticker.astro';
 import { T, type Lang } from '../lib/content';
+import { f, CHAT_VISIBLE } from '../lib/forma';
+/* Rama change/forma-clara: la pantalla de arranque y el cursor retícula quedan APAGADOS por defecto (código intacto, se encienden aquí). */
+const INTRO = false;
+const RETICLE = false;
 
-interface Props { lang: Lang; title?: string; description?: string; path?: string; current?: 'home' | 'about' | 'contact' | 'projects' }
+interface Props { lang: Lang; title?: string; description?: string; path?: string; current?: 'home' | 'about' | 'contact' | 'projects' | 'extra' }
 const { lang, title, description, path = '/', current } = Astro.props;
 const t = T[lang];
+const x = f(lang);
 const other: Lang = lang === 'en' ? 'es' : 'en';
 const pageTitle = title ? `${title} — Marcos Mariñas Cotelo` : t.meta.title;
 const desc = description ?? t.meta.description;
@@ -17,7 +23,7 @@ const pageUrl = `${SITE}${base}${path}`;
 const ogImage = `${SITE}/img/og-${lang}.png`;
 ---
 <!doctype html>
-<html lang={t.htmlLang} data-mode="dark">
+<html lang={t.htmlLang} data-mode="dark" {...(INTRO ? { "data-intro": "" } : {})}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,25 +45,9 @@ const ogImage = `${SITE}/img/og-${lang}.png`;
     <link rel="alternate" hreflang={other} href={`/${other}${path}`} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0a0f12" />
-    {current === 'home' && (
-      <script is:inline define:vars={{ lang }}>
-        /* Gate: anyone arriving at the portfolio home from outside (LinkedIn, a QR, a typed address) goes through the choice page first.
-           Visits from another page of this site, link previews and search bots go straight in. Add ?nogate to skip it. */
-        (function () {
-          try {
-            if (sessionStorage.getItem('mmc-gate') || /[?&]nogate\b/.test(location.search)) return;
-            if (/bot|crawl|spider|slurp|bing|lighthouse|preview|facebookexternalhit|whatsapp|telegram|embed/i.test(navigator.userAgent)) return;
-            var same = false;
-            try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
-            if (same) { sessionStorage.setItem('mmc-gate', '1'); return; }
-            location.replace('/' + lang + '/hola/');
-          } catch (e) {}
-        })();
-      </script>
-    )}
     <script is:inline>
       var m = 'dark'; try { var sv = localStorage.getItem('mmc-mode'); if (sv === 'dark' || sv === 'light') m = sv; } catch (e) {} document.documentElement.dataset.mode = m;
-      /* Entrance: the first page of a visit shows an MMC boot screen (about two seconds) while the 3D room draws and the figure is held back,
+      if (!document.documentElement.hasAttribute('data-intro')) { /* arranque apagado */ } else /* Entrance: the first page of a visit shows an MMC boot screen (about two seconds) while the 3D room draws and the figure is held back,
          so nothing flickers or pops in. Later pages in the same visit only get the short hold. Reduced motion skips both. */
       (function () {
         var r = document.documentElement; if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -92,6 +82,7 @@ const ogImage = `${SITE}/img/og-${lang}.png`;
     </script>
   </head>
   <body>
+    {INTRO && (
     <div id="intro" class="intro-screen" aria-hidden="true">
       <div class="intro-core">
         <div class="ic-orbit"><div class="ic-spin">
@@ -106,14 +97,17 @@ const ogImage = `${SITE}/img/og-${lang}.png`;
       <div class="intro-bar"><i></i></div>
       <p class="intro-status mono"><span>{lang === 'en' ? 'Starting system' : 'Iniciando sistema'}</span> <b id="intro-n" class="tnum">000</b></p>
     </div>
+    )}
     <Backdrop />
     <a class="skip" href="#main">{lang === 'en' ? 'Skip to content' : 'Saltar al contenido'}</a>
     <header class="wrap top">
       <a class="brand" href={`${base}/`} title="Marcos Mariñas Cotelo" aria-label={lang === 'en' ? 'Marcos Mariñas Cotelo — home' : 'Marcos Mariñas Cotelo — inicio'}>MMC</a>
-      <nav aria-label={lang === 'en' ? 'Main' : 'Principal'}>
-        <a href={`${base}/#projects`} aria-current={current === 'projects' ? 'page' : undefined}>{t.nav.projects}</a>
-        <a href={`${base}/about/`} aria-current={current === 'about' ? 'page' : undefined}>{t.nav.about}</a>
-        <a href={`${base}/contact/`} aria-current={current === 'contact' ? 'page' : undefined}>{t.nav.contact}</a>
+      <nav aria-label={x.nav.label}>
+        <a href={`${base}/#sobre-mi`}>{x.nav.about}</a>
+        {CHAT_VISIBLE && <a href={`${base}/#pregunta`}>{x.nav.ask}</a>}
+        <a href={`${base}/#experiencia`}>{x.nav.exp}</a>
+        <a href={`${base}/#projects`} aria-current={current === 'projects' ? 'page' : undefined}>{x.nav.projects}</a>
+        <a class="nav-cta" href={`${base}/#contacto`}>{x.nav.contact}</a>
       </nav>
     </header>
 
@@ -136,7 +130,7 @@ const ogImage = `${SITE}/img/og-${lang}.png`;
 
 
     <div class="rt" id="rt" aria-hidden="true"></div><div class="rt-xy" id="rt-xy" aria-hidden="true"></div>
-    <script is:inline define:vars={{ lang }}>
+    <script is:inline define:vars={{ lang, RETICLE_ON: RETICLE }}>
       (function () {
         /* Live clock: A Coruña time, digits roll when they change, and a countdown to January 2027 */
         var el = document.getElementById('sb-clock'); if (!el) return;
@@ -159,7 +153,7 @@ const ogImage = `${SITE}/img/og-${lang}.png`;
       })();
       (function () {
         /* Reticle cursor with live coordinates, only for fine pointers and when motion is welcome */
-        if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!RETICLE_ON || !window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         var rt = document.getElementById('rt'), xy = document.getElementById('rt-xy'); if (!rt || !xy) return;
         var x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, shown = false; var tgt = null, lastX = -1, lastY = -1;
         /* Hover state is re-read every frame: the 3D scenes set their pointer cursor one frame after the move. */
