@@ -61,9 +61,11 @@ const PREVIEW: Record<string, string> = { 'ciclo-watches': '/img/ciclo/web-previ
     </section>
 
     <section id="contacto" class="blk contact-mini" aria-labelledby="contact-h">
+      <div class="cm-ticker mono" aria-hidden="true"><div class="cm-ticker-track">{[0, 1].map(() => (<span>{lang === 'en' ? 'AVAILABLE FROM JANUARY 2027' : 'DISPONIBLE DESDE ENERO DE 2027'} <i>◆</i> A CORUÑA <i>◆</i> {lang === 'en' ? 'PROJECT MANAGEMENT · FINANCE · OPERATIONS' : 'GESTIÓN DE PROYECTOS · FINANZAS · OPERACIONES'} <i>◆</i> {lang === 'en' ? 'LET’S TALK' : 'HABLEMOS'} <i>◆</i> </span>))}</div></div>
       <div class="cm-card">
         <div class="cm-text">
-          <h2 class="sec" id="contact-h">{x.contact.title}</h2>
+          <p class="mono cm-kicker"><i class="ask-live" aria-hidden="true"></i>{lang === 'en' ? 'OPEN TO OPPORTUNITIES' : 'ABIERTO A OPORTUNIDADES'}</p>
+          <h2 class="sec" id="contact-h">{x.contact.title}<span class="cm-cursor" aria-hidden="true"></span></h2>
           <p class="cm-lede">{lang === 'en' ? 'A coffee or a call, whatever suits you best.' : 'Un café o una llamada, lo que te venga mejor.'}</p>
         </div>
         <ul class="cm-links">
@@ -75,10 +77,29 @@ const PREVIEW: Record<string, string> = { 'ciclo-watches': '/img/ciclo/web-previ
                 {g.kind === 'glyph' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{g.paths.map((d) => <path d={d} />)}</svg>}
                 {g.kind === 'mono' && <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="none" stroke="currentColor" stroke-width="1.6" /><text x="12" y="15.6" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" font-family="system-ui, sans-serif">{g.text}</text></svg>}
                 <span>{label}</span>
-              </a></li>
+                <b class="cm-go" aria-hidden="true">{ext ? '↗' : '→'}</b>
+              </a>{id === 'mail' && <button type="button" class="cm-copy mono" data-copy={EMAIL} data-done={lang === 'en' ? 'COPIED!' : '¡COPIADO!'}>{lang === 'en' ? 'COPY' : 'COPIAR'}</button>}</li>
             );
           })}
         </ul>
       </div>
     </section>
+<script>
+  // Copiar correo
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy || ''); } catch { return; }
+      b.textContent = b.dataset.done || 'OK'; b.classList.add('ok');
+      setTimeout(() => { b.textContent = label; b.classList.remove('ok'); }, 1600);
+    });
+  });
+  // Aparición suave al hacer scroll (sin JS todo se ve igual)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.shell-main .blk > h2.sec, .shell-main .pj, .shell-main .cm-card, .shell-main .cm-ticker, .shell-main .ask-card'));
+    els.forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--d', `${(i % 3) * 90}ms`); });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach((el) => io.observe(el));
+  }
+</script>
 </Base>
