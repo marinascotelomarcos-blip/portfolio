@@ -19,8 +19,8 @@ ok('el prompt lleva el contexto y las reglas', ultimo.system.includes('CONTEXTO:
 ok('la pregunta llega como último mensaje de usuario', ultimo.messages.at(-1).role === 'user' && ultimo.messages.at(-1).content === '¿Qué estudia?');
 
 // 2. Contexto sin datos privados
-ok('contexto sin teléfono', !/603\s?01|\+34\s?6/.test(SYSTEM_PROMPT));
-ok('contexto sin finanzas', !/invierto|rentabilidad|fondos indexados/i.test(SYSTEM_PROMPT));
+ok('contexto con el teléfono autorizado', /603 014 514/.test(SYSTEM_PROMPT));
+ok('contexto sin cifras ni rentabilidades', !/rentabilidad|patrimonio|saldo|\d\s?€/i.test(SYSTEM_PROMPT));
 ok('contexto sin el hotel familiar ni Oficina', !/\bhotel\b|malec[oó]n|m-asesores/i.test(SYSTEM_PROMPT));
 
 // 3. Origen y método
@@ -50,7 +50,7 @@ ok('historial: tope de largo', parseBody(JSON.stringify({ q: 'x', history: [{ ro
 // 6. Límites: 6 por minuto y 40 al día
 e = env(); const t0 = new Date('2026-12-03T10:00:10Z'); const codigos = [];
 for (let i = 0; i < 8; i++) codigos.push((await handle(req({ q: 'hola' }), e, modelo, t0)).status);
-ok('6 pasan y la 7.ª es 429 (minuto)', codigos.slice(0, 6).every((c) => c === 200) && codigos[6] === 429 && codigos[7] === 429, codigos.join());
+ok(`${LIMITS.perMinute} pasan y la siguiente es 429 (minuto)`, codigos.slice(0, LIMITS.perMinute).every((c) => c === 200) && codigos[LIMITS.perMinute] === 429, codigos.join());
 r = await handle(req({ q: 'hola' }), e, modelo, t0); const j = await r.json(); ok('429 dice scope minuto + Retry-After', j.scope === 'minute' && r.headers.get('Retry-After') === '60');
 ok('otra IP no se ve afectada', (await handle(req({ q: 'hola' }, { ip: '9.9.9.9' }), e, modelo, t0)).status === 200);
 ok('al minuto siguiente vuelve a pasar', (await handle(req({ q: 'hola' }), e, modelo, new Date('2026-12-03T10:01:10Z'))).status === 200);

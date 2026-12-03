@@ -61,3 +61,10 @@ h2.sec#projects, .blk h2.sec#proj-h { margin-top: 0; }
 
 /* La etiqueta de disponibilidad sube un poco para que los botones del héroe sigan a la vista sin hacer scroll (pantalla de 850px de alto) */
 @media (min-width: 900px) { .hero-status { margin-top: -38px; } }
+
+/* Respuestas del asistente con formato (negrita, listas) */
+.ask-body p { margin: 0 0 .55em; }
+.ask-body p:last-child, .ask-body ul:last-child { margin-bottom: 0; }
+.ask-body strong { color: var(--ink); font-weight: 650; }
+.ask-body ul { margin: .2em 0 .6em; padding-left: 1.15em; display: grid; gap: .3em; }
+.ask-body li::marker { color: var(--teal); }

@@ -42,11 +42,30 @@ const msgs = { rate: c.rate, day: c.day, fail: c.fail, tooLong: c.tooLong, think
     const greet = log.innerHTML;
     // Historial corto: solo lo que se manda al servidor (las últimas 6 vueltas)
     let history: { role: 'user' | 'assistant'; content: string }[] = [];
+    /* Formato visual: **negrita** y listas con guiones, construido con nodos (nunca innerHTML) */
+    const inline = (el: HTMLElement, t: string) => {
+      t.split(/(\*\*[^*]+\*\*)/g).forEach((part) => {
+        if (/^\*\*[^*]+\*\*$/.test(part)) { const b = document.createElement('strong'); b.textContent = part.slice(2, -2); el.append(b); }
+        else if (part) el.append(document.createTextNode(part));
+      });
+    };
+    const md = (text: string) => {
+      const box = document.createElement('div'); box.className = 'ask-body';
+      let ul: HTMLUListElement | null = null;
+      text.split('\n').forEach((raw) => {
+        const line = raw.trim();
+        if (!line) { ul = null; return; }
+        const li = line.match(/^[-*•]\s+(.*)$/);
+        if (li) { if (!ul) { ul = document.createElement('ul'); box.append(ul); } const it = document.createElement('li'); inline(it, li[1]); ul.append(it); return; }
+        ul = null; const para = document.createElement('p'); inline(para, line.replace(/^#+\s*/, '')); box.append(para);
+      });
+      return box;
+    };
     const add = (who: 'you' | 'bot', text: string, kind = '') => {
       const p = document.createElement('p');
       p.className = `ask-msg ${who} ${kind}`.trim();
       const w = document.createElement('span'); w.className = 'mono ask-who'; w.textContent = who === 'you' ? m.you : m.bot;
-      p.append(w, document.createTextNode(text)); // textContent: nunca HTML del modelo
+      p.append(w); if (who === 'bot' && !kind) p.append(md(text)); else p.append(document.createTextNode(text)); // todo por DOM/textContent: nunca HTML del modelo
       log.append(p); log.scrollTop = log.scrollHeight; return p;
     };
     root.querySelector('[data-ask-clear]')?.addEventListener('click', () => { history = []; log.innerHTML = greet; input.value = ''; input.focus(); });
