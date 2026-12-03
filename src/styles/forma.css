@@ -105,3 +105,9 @@ h2.sec#projects, .blk h2.sec#proj-h { margin-top: 0; }
 .ask-profile .ask-kicker { flex: 1; }
 .ask-card .ask-note { margin-top: 12px; }
 @media (max-width: 520px) { .ask-photo { width: 44px; height: 44px; } }
+
+/* Contacto pequeño al final */
+.contact-mini { margin-top: clamp(48px, 6vw, 80px); padding-bottom: 8px; }
+.contact-line { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 14px 0 0; }
+.contact-line a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+.contact-line a:hover { color: var(--teal-ink, var(--teal)); border-bottom-color: var(--teal); }

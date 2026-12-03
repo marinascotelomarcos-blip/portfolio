@@ -8,10 +8,11 @@ const connected = Boolean(CHAT_ENDPOINT);
 const msgs = { rate: c.rate, day: c.day, fail: c.fail, tooLong: c.tooLong, thinking: c.thinking, you: c.you, bot: c.bot, offline: c.offline };
 ---
 <section class="ask ask-card" id="pregunta" aria-labelledby="ask-h" data-ask data-endpoint={CHAT_ENDPOINT} data-lang={lang} data-msgs={JSON.stringify(msgs)}>
-  <h2 class="sr" id="ask-h">{c.title}</h2>
-  <div class="ask-profile">
-    <img class="ask-photo" src="/img/marcos-perfil.png" alt="" width="52" height="52" />
-    <p class="mono ask-kicker"><i class="ask-live" aria-hidden="true"></i>{c.kicker}</p>
+  <div class="ask-head">
+    <div>
+      <p class="mono ask-kicker"><i class="ask-live" aria-hidden="true"></i>{c.kicker}</p>
+      <h2 class="sec" id="ask-h">{c.title}</h2>
+    </div>
     <button class="ask-clear mono" type="button" data-ask-clear>{c.clear}</button>
   </div>
   <p class="ask-note">{c.note}</p>
