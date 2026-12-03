@@ -326,3 +326,4 @@ section[id] { scroll-margin-top: 24px; }
 .rf-more a:hover { background: color-mix(in oklab, var(--teal) 16%, transparent); border-color: var(--teal); transform: translateY(-2px); }
 .rf-more a span { color: var(--teal); transition: transform .25s; }
 .rf-more a:hover span { transform: translateX(4px); }
+@media (max-width: 900px) { .side-id b { white-space: normal; overflow: visible; text-overflow: clip; font-size: .8rem; line-height: 1.15; max-width: 9.5em; } }

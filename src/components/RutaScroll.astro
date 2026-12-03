@@ -167,7 +167,7 @@ const mapSvg = raw
       }
       const nx = Math.min(idx + 1, steps.length - 1);
       const span = Math.max(tops[nx] - tops[idx], 1);
-      const g = idx === nx ? 0 : smooth(((line - tops[idx]) / span - 0.3) / 0.6);
+      const g = idx === nx ? 0 : smooth(((line - tops[idx]) / span - 0.45) / 0.5);
       const a0 = Math.max(stepStop[idx], 0), a1 = Math.max(stepStop[nx], 0);
       tP = a0 + (a1 - a0) * g;
       const s0 = idx % 2 === 0 ? 1 : -1, s1 = nx % 2 === 0 ? 1 : -1;
