@@ -36,19 +36,21 @@ const mapSvg = raw
   .replace(/<path d="([^"]*)" data-c="([A-Z]{2})"[^>]*\/>/g, (_m, d, c) => `<path d="${d}"${visited.has(c) ? ' class="v"' : ''}/>`)
   .replace(/<\/svg>\s*$/, '');
 ---
-<div class="rs rm-on" data-rs data-pins={JSON.stringify(pins)} data-stepstop={JSON.stringify(stepStop)}>
-  <div class="rm-wrap">
-    <div class="rm" data-rm aria-hidden="true">
+<div class="rf" data-rs data-pins={JSON.stringify(pins)} data-stepstop={JSON.stringify(stepStop)}>
+  <div class="rf-stage">
+    <div class="rf-map" data-rm aria-hidden="true">
       <Fragment set:html={mapSvg + '<g class="rm-fx"></g></svg>'} />
     </div>
   </div>
-  <ol class="rs-steps">
+  <ol class="rf-steps">
     {items.map((it, i) => (
-      <li class:list={['rs-step', i === 0 && 'on']} data-i={i} data-kind={it.kind}>
-        <span class="stop-kind mono">{kindLabel[it.kind]} · <span class="tnum">{it.when}</span></span>
-        <h3>{it.title}</h3>
-        <p class="stop-line">{it.line}</p>
-        {it.text && <p class="stop-text">{it.text}</p>}
+      <li class:list={['rf-step', i === 0 && 'on']} data-i={i} data-kind={it.kind}>
+        <div class="rf-card">
+          <span class="stop-kind mono">{kindLabel[it.kind]} · <span class="tnum">{it.when}</span></span>
+          <h3>{it.title}</h3>
+          <p class="stop-line">{it.line}</p>
+          {it.text && <p class="stop-text">{it.text}</p>}
+        </div>
       </li>
     ))}
   </ol>
@@ -59,7 +61,7 @@ const mapSvg = raw
     const box = root.querySelector<HTMLElement>('[data-rm]')!;
     const svg = box.querySelector<SVGSVGElement>('.rm-svg')!;
     const fx = svg.querySelector<SVGGElement>('.rm-fx')!;
-    const steps = Array.from(root.querySelectorAll<HTMLElement>('.rs-step'));
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('.rf-step'));
     const pins: { name: string; x: number; y: number; side: 'l' | 'r' }[] = JSON.parse(root.dataset.pins || '[]');
     const stepStop: number[] = JSON.parse(root.dataset.stepstop || '[]');
     const NS = 'http://www.w3.org/2000/svg';
@@ -90,15 +92,17 @@ const mapSvg = raw
       return { x: u * u * s.a.x + 2 * u * f * s.c.x + f * f * s.b.x, y: u * u * s.a.y + 2 * u * f * s.c.y + f * f * s.b.y };
     };
     const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-    let P = 0, raf = 0;
+    let P = 0, SH = 0, raf = 0;
+    const mq = matchMedia('(max-width: 900px)');
     const render = () => {
       const r = box.clientWidth / Math.max(box.clientHeight, 1);
       const c = pos(P);
       const k = Math.min(Math.floor(P), Math.max(segs.length - 1, 0)), f = Math.min(Math.max(P - k, 0), 1);
       const bump = segs[k] ? segs[k].len * 1.1 * Math.sin(Math.PI * f) : 0;
-      const w = Math.min(1000, Math.max(150, (r < 1.2 ? 120 : 190) + bump));
+      const w = Math.min(1000, Math.max(200, (r < 1.2 ? 280 : 330) + bump));
       const h = w / r;
-      const x = Math.min(Math.max(c.x - w / 2, 0), 1000 - w), y = Math.min(Math.max(c.y - h / 2, -20), 445 - h + 20);
+      const mob = mq.matches;
+      const x = Math.min(Math.max(c.x - w / 2 + (mob ? 0 : SH * w * 0.2), -w * 0.1), 1000 - w * 0.9), y = Math.min(Math.max(c.y - h / 2 - (mob ? h * 0.2 : 0), -20), 445 - h + 20);
       svg.setAttribute('viewBox', `${x} ${y} ${w} ${h}`);
       const u = w / 100;
       segs.forEach((s, i) => { s.el.style.strokeDashoffset = String(1 - Math.min(Math.max(P - i, 0), 1)); s.el.style.strokeWidth = String(0.45 * u); });
@@ -109,35 +113,32 @@ const mapSvg = raw
         halo.setAttribute('cx', String(p.x)); halo.setAttribute('cy', String(p.y)); halo.setAttribute('r', String(1.9 * u));
         dot.setAttribute('cx', String(p.x)); dot.setAttribute('cy', String(p.y)); dot.setAttribute('r', String(0.9 * u));
         t.setAttribute('x', String(p.x + (p.side === 'l' ? -2.6 : 2.6) * u)); t.setAttribute('y', String(p.y + (i === 1 ? -1.8 : i === 2 ? 3.6 : 1.5) * u));
-        t.style.fontSize = String(2.6 * u) + 'px';
+        t.style.fontSize = String(2.3 * u) + 'px';
       });
       head.setAttribute('cx', String(c.x)); head.setAttribute('cy', String(c.y)); head.setAttribute('r', String(0.8 * u));
       head.style.opacity = P > 0.01 && P < segs.length - 0.01 ? '1' : '0';
     };
-    const go = (to: number) => {
+    const go = (to: number, side: number) => {
       cancelAnimationFrame(raf);
-      const from = P;
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || from === to) { P = to; render(); return; }
+      const from = P, shFrom = SH, shTo = side;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || (from === to && shFrom === shTo)) { P = to; SH = shTo; render(); return; }
       const dur = Math.min(2000, 700 + Math.abs(to - from) * 700), t0 = performance.now();
       const tick = (now: number) => {
         const t = Math.min((now - t0) / dur, 1);
-        P = from + (to - from) * ease(t); render();
+        P = from + (to - from) * ease(t); SH = shFrom + (shTo - shFrom) * ease(t); render();
         if (t < 1) raf = requestAnimationFrame(tick);
       };
       raf = requestAnimationFrame(tick);
     };
-    const mq = matchMedia('(max-width: 900px)');
-    const wrap = root.querySelector<HTMLElement>('.rm-wrap')!;
-    let cur = -1;
+        let cur = -1;
     const upd = () => {
-      const g = wrap.getBoundingClientRect();
-      const line = mq.matches ? g.bottom + 60 : innerHeight * 0.5;
+      const line = innerHeight * (mq.matches ? 0.62 : 0.5);
       let idx = 0;
       steps.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) idx = i; });
       if (idx === cur) return;
       cur = idx;
       steps.forEach((s, i) => s.classList.toggle('on', i === idx));
-      go(Math.max(stepStop[idx], 0));
+      go(Math.max(stepStop[idx], 0), idx % 2 === 0 ? 1 : -1);
     };
     addEventListener('scroll', upd, { passive: true });
     addEventListener('resize', () => render());
