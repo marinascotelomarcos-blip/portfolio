@@ -68,3 +68,34 @@ h2.sec#projects, .blk h2.sec#proj-h { margin-top: 0; }
 .ask-body strong { color: var(--ink); font-weight: 650; }
 .ask-body ul { margin: .2em 0 .6em; padding-left: 1.15em; display: grid; gap: .3em; }
 .ask-body li::marker { color: var(--teal); }
+
+/* ===== Asistente con foto, más visual ===== */
+.ask-card { max-width: none; padding: clamp(18px, 3vw, 30px); border: 1px solid color-mix(in oklab, var(--teal) 45%, var(--rule)); border-radius: 20px;
+  background: linear-gradient(160deg, color-mix(in oklab, var(--teal) 10%, var(--bg-2)), color-mix(in oklab, var(--bg-2) 85%, transparent));
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--teal) 14%, transparent), 0 24px 60px -30px color-mix(in oklab, var(--teal) 55%, transparent); }
+.ask-profile { display: flex; align-items: center; gap: 16px; }
+.ask-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid var(--teal); box-shadow: 0 0 0 5px color-mix(in oklab, var(--teal) 18%, transparent); }
+.ask-titles { flex: 1; min-width: 0; }
+.ask-profile .ask-kicker { display: flex; align-items: center; gap: 8px; margin: 0; }
+.ask-live { width: 8px; height: 8px; border-radius: 50%; background: #2fa36b; box-shadow: 0 0 0 3px color-mix(in oklab, #2fa36b 25%, transparent); }
+.ask-profile .sec { margin: 2px 0 0; }
+.ask-card .ask-note { margin-top: 14px; }
+.ask-card .ask-log { background: color-mix(in oklab, var(--bg) 70%, transparent); border-radius: 14px; max-height: 420px; }
+.ask-msg { display: flex; gap: 10px; align-items: flex-start; padding: 0; background: none !important; border: 0 !important; max-width: 100%; }
+.ask-msg .ask-bub { padding: 11px 14px; border-radius: 14px; line-height: 1.55; max-width: min(100%, 640px); }
+.ask-msg.bot .ask-bub { background: var(--bg-2); border: 1px solid var(--rule); border-top-left-radius: 4px; }
+.ask-msg.you { justify-content: flex-end; }
+.ask-msg.you .ask-bub { background: color-mix(in oklab, var(--teal) 20%, var(--bg)); border: 1px solid color-mix(in oklab, var(--teal) 45%, var(--rule)); border-top-right-radius: 4px; }
+.ask-msg.err .ask-bub { border-color: var(--warn); }
+.ask-av { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; border: 1.5px solid var(--teal); }
+.ask-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.ask-chips[hidden] { display: none; }
+.ask-chip { font: inherit; font-size: .9rem; color: var(--ink); background: color-mix(in oklab, var(--teal) 10%, transparent); border: 1px solid color-mix(in oklab, var(--teal) 50%, var(--rule)); border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: background .15s, transform .15s; }
+.ask-chip:hover { background: color-mix(in oklab, var(--teal) 24%, transparent); transform: translateY(-1px); }
+@media (max-width: 520px) { .ask-photo { width: 56px; height: 56px; } .ask-chip { width: 100%; text-align: left; } }
+
+/* Portada de proyecto con las pantallas de la demo (datos inventados) */
+.pj-phones.dash { background: linear-gradient(135deg, #0c2a33, #14464f); }
+.pj-phones.dash img { box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.side-mail { display: block; margin-top: -4px; color: var(--ink-2); font-size: .82rem; text-decoration: none; word-break: break-all; }
+.side-mail:hover { color: var(--teal-ink, var(--teal)); }

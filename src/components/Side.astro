@@ -37,6 +37,7 @@ const contacts = [
   </nav>
   <div class="side-foot">
     <a class="side-cv" href={CV} target="_blank" rel="noopener">{en ? 'Download CV' : 'Descargar CV'}</a>
+    <a class="side-mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
     <ul class="side-contacts">
       {contacts.map((c) => {
         const g = LOGOS[c.id];

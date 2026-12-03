@@ -39,7 +39,7 @@ const PREVIEW: Record<string, string> = { 'ciclo-watches': '/img/ciclo/web-previ
               {p.slug === 'cinco-vidas'
                 ? <div class="pj-phones"><img src="/img/cv-home.jpg" alt="" loading="lazy" /><img src="/img/cv-table.jpg" alt="" loading="lazy" /><img src="/img/cv-games.jpg" alt="" loading="lazy" /></div>
                 : p.slug === 'dashboard'
-                ? <div class="pv-mock" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i><small>{lang === 'en' ? 'Sketch with invented data' : 'Esquema con datos inventados'}</small></div>
+                ? <div class="pj-phones dash"><img src="/img/dash-hoy.png" alt="" loading="lazy" /><img src="/img/dash-listas.png" alt="" loading="lazy" /><img src="/img/dash-calendario.png" alt="" loading="lazy" /></div>
                 : <img class="pj-shot" src={PREVIEW[p.slug]} alt="" loading="lazy" />}
             </a>
             <h3>{p.name}</h3>
@@ -58,13 +58,11 @@ const PREVIEW: Record<string, string> = { 'ciclo-watches': '/img/ciclo/web-previ
       <h2 class="sec" id="ruta-h">{x.nav.route}</h2>
       <p class="prose">{x.ruta.lede}</p>
       <RutaScroll lang={lang} />
-      <p class="actions own-pages"><a class="btn" href={`/${lang}/ruta/`}>{x.contact.route} →</a></p>
     </section>
 
     <section id="contacto" class="blk contact-blk" aria-labelledby="contact-h">
       <h2 class="sec" id="contact-h">{x.contact.title}</h2>
       <p class="prose">{x.contact.lede}</p>
       <ContactLinks lang={lang} big />
-      <p class="actions own-pages"><a class="btn" href={`/${lang}/about/`}>{x.contact.tools} →</a><a class="btn" href={`/${lang}/ruta/`}>{x.contact.route} →</a></p>
     </section>
 </Base>
