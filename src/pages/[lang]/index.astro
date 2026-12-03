@@ -5,7 +5,6 @@ import Base from '../../layouts/Base.astro';
 import Room from '../../components/Room.astro';
 import RutaScroll from '../../components/RutaScroll.astro';
 import AskCv from '../../components/AskCv.astro';
-import ContactLinks from '../../components/ContactLinks.astro';
 import { T, LANGS, EMAIL, CV, GAME_URL, type Lang } from '../../lib/content';
 import { f, CHAT_VISIBLE } from '../../lib/forma';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
@@ -60,9 +59,4 @@ const PREVIEW: Record<string, string> = { 'ciclo-watches': '/img/ciclo/web-previ
       <RutaScroll lang={lang} />
     </section>
 
-    <section id="contacto" class="blk contact-blk" aria-labelledby="contact-h">
-      <h2 class="sec" id="contact-h">{x.contact.title}</h2>
-      <p class="prose">{x.contact.lede}</p>
-      <ContactLinks lang={lang} big />
-    </section>
 </Base>

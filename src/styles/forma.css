@@ -99,3 +99,9 @@ h2.sec#projects, .blk h2.sec#proj-h { margin-top: 0; }
 .pj-phones.dash img { box-shadow: 0 10px 30px rgba(0,0,0,.45); }
 .side-mail { display: block; margin-top: -4px; color: var(--ink-2); font-size: .82rem; text-decoration: none; word-break: break-all; }
 .side-mail:hover { color: var(--teal-ink, var(--teal)); }
+
+/* Chat sin cabecera grande: solo foto pequeña, estado y la conversación */
+.ask-photo { width: 52px; height: 52px; box-shadow: 0 0 0 4px color-mix(in oklab, var(--teal) 18%, transparent); }
+.ask-profile .ask-kicker { flex: 1; }
+.ask-card .ask-note { margin-top: 12px; }
+@media (max-width: 520px) { .ask-photo { width: 44px; height: 44px; } }

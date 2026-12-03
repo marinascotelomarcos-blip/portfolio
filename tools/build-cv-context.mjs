@@ -46,6 +46,11 @@ L.push(`- Fuera de la pantalla: ${t.about.outside}`);
 L.push(`- Viajes: ${t.about.mapText}`);
 L.push('- Forma de trabajar: honesto con lo que sabe y lo que no (no se presenta como ingeniero de software), prueba lo que construye con gente real y deja claro qué decide él y qué hace la IA.');
 L.push('- Idiomas: español y gallego nativos, inglés B2.');
+L.push('- Música: le gusta la música en general (indie en particular). Viajar: le encanta viajar y se define como aventurero.');
+L.push('- Gastronomía: es fan de la gastronomía y de cocinar para la gente que más quiere, como forma de cariño.');
+L.push('- Deporte y rutina: le gusta hacer deporte y llevar una rutina, a la que llama «equilibrio». Entre semana: gimnasio y surf; en invierno, esquiar; y viajar siempre que puede. Los fines de semana, el equilibrio es el otro lado: cañas y ratos con los colegas.');
+L.push('- Personalidad: es muy sociable y tiene muchos amigos en muchas partes del mundo por sus experiencias en el extranjero (California, Erasmus en Polonia, viajes). Aprende sobre todo escuchando a los demás, que considera la mejor manera de aprender.');
+L.push('- Un punto débil que reconoce con humor: no le encanta leer.');
 
 h('Proyecto: Cinco Vidas');
 L.push(`- ${t.cv.lede}`);
