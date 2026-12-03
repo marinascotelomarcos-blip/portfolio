@@ -206,3 +206,17 @@ section[id] { scroll-margin-top: 24px; }
 @media (max-width: 900px) { html, body { overflow-x: clip; } }
 
 .sobre-hero .hero-grid .lede { max-width: 24ch; margin-bottom: 20px; }
+
+@media (max-width: 900px) {
+  .rs { --gh: clamp(170px, 46vw, 220px); }
+  .rs-globe { top: 112px; padding: 14px 0 10px; background: linear-gradient(var(--bg) 92%, transparent); }
+  .rs-step { min-height: 30vh; justify-content: flex-start; padding-top: 12px; }
+  .rs-step:last-child { min-height: 60vh; }
+}
+@media (max-width: 900px) {
+  .rs-globe { background: var(--bg); margin: 0 -16px; padding: 14px 16px 6px; }
+  .rs-globe::after { content: ''; position: absolute; left: 0; right: 0; bottom: -22px; height: 22px; background: linear-gradient(var(--bg), transparent); pointer-events: none; }
+  .rs-globe .scene-route { background: transparent; }
+}
+@media (max-width: 900px) { .rs-globe { top: 100px; } section[id], h2.sec[id] { scroll-margin-top: 108px; } }
+@media (max-width: 900px) { .rs-step:last-child { min-height: 34vh; } }

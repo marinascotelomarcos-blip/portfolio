@@ -118,3 +118,13 @@ h2.sec#projects, .blk h2.sec#proj-h { margin-top: 0; }
 .cm-links svg { width: 20px; height: 20px; flex: none; color: var(--ink-2); }
 .cm-links a:hover svg { color: var(--teal-ink, var(--teal)); }
 @media (max-width: 640px) { .cm-links a { width: 100%; } .cm-links li { flex: 1 1 100%; } }
+
+.ask-live { display: inline-block; flex: none; }
+.ask-kicker { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 640px) {
+  .ask-head { flex-wrap: wrap; align-items: center; }
+  .ask-head > div { flex: 1 1 100%; }
+  .ask-kicker { font-size: .68rem; letter-spacing: .05em; }
+  .ask-head .ask-clear { order: -1; margin-left: auto; position: absolute; top: 14px; right: 14px; }
+  .ask-card { position: relative; }
+}
