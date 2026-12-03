@@ -15,7 +15,6 @@ const msgs = { rate: c.rate, day: c.day, fail: c.fail, tooLong: c.tooLong, think
     </div>
     <button class="ask-clear mono" type="button" data-ask-clear>{c.clear}</button>
   </div>
-  <p class="ask-note">{c.note}</p>
   {!connected && CHAT_PREVIEW && <p class="ask-preview mono" role="note">{c.preview}</p>}
   <div class="ask-log" role="log" aria-live="polite" data-ask-log>
     <div class="ask-msg bot"><img class="ask-av" src="/img/marcos-perfil.png" alt="" width="36" height="36" /><div class="ask-bub"><span class="mono ask-who">{c.bot}</span>{c.greet}</div></div>
