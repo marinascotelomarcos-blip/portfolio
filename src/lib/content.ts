@@ -42,7 +42,7 @@ type Dict = {
     title: string; lede: string;
     storyTitle: string; story: string[];
     expTitle: string; exp: { role: string; org: string; when: string; what: string; skills: string[] }[];
-    eduTitle: string; edu: { title: string; org: string; when: string }[];
+    eduTitle: string; edu: { title: string; org: string; when: string; skills?: string[] }[];
     toolsTitle: string; tools: { label: string; items: string }[];
     marketsTitle: string; markets: string;
     mapTitle: string; mapText: string; mapNote: string;
@@ -159,10 +159,10 @@ export const T: Record<Lang, Dict> = {
       ],
       eduTitle: 'Education',
       edu: [
-        { title: 'Degree in Business Engineering', org: 'Universidad Intercontinental de la Empresa, A Coruña', when: '2023–2027' },
-        { title: 'Erasmus exchange', org: 'Poznań University of Technology, Poland', when: 'Feb–Jun 2026' },
-        { title: 'Baccalaureate, Social Sciences', org: 'Colegio Peleteiro, Santiago de Compostela', when: '2022–2023' },
-        { title: 'First year of baccalaureate', org: 'Monterey Bay Academy, California', when: '2021–2022' },
+        { title: 'Degree in Business Engineering', org: 'Universidad Intercontinental de la Empresa, A Coruña', when: '2023–2027', skills: ['ERP, MRP and Lean', 'Inventory (ABC, EOQ, ROP)', 'Operations', 'Team projects'] },
+        { title: 'Erasmus exchange', org: 'Poznań University of Technology, Poland', when: 'Feb–Jun 2026', skills: ['Studying in English', 'Intercultural teamwork', 'Living abroad'] },
+        { title: 'Baccalaureate, Social Sciences', org: 'Colegio Peleteiro, Santiago de Compostela', when: '2022–2023', skills: ['Social sciences', 'University entrance'] },
+        { title: 'First year of baccalaureate', org: 'Monterey Bay Academy, California', when: '2021–2022', skills: ['English immersion', 'Living abroad', 'Adapting to a new country'] },
       ],
       toolsTitle: 'Tools and methods',
       tools: [
@@ -411,10 +411,10 @@ export const T: Record<Lang, Dict> = {
       ],
       eduTitle: 'Formación',
       edu: [
-        { title: 'Grado en Ingeniería de la Empresa', org: 'Universidad Intercontinental de la Empresa, A Coruña', when: '2023–2027' },
-        { title: 'Intercambio Erasmus', org: 'Politechnika Poznańska, Polonia', when: 'feb.–jun. 2026' },
-        { title: '2.º Bachillerato, Ciencias Sociales', org: 'Colegio Peleteiro, Santiago de Compostela', when: '2022–2023' },
-        { title: '1.º Bachillerato', org: 'Monterey Bay Academy, California', when: '2021–2022' },
+        { title: 'Grado en Ingeniería de la Empresa', org: 'Universidad Intercontinental de la Empresa, A Coruña', when: '2023–2027', skills: ['ERP, MRP y Lean', 'Inventario (ABC, EOQ, ROP)', 'Operaciones', 'Proyectos en equipo'] },
+        { title: 'Intercambio Erasmus', org: 'Politechnika Poznańska, Polonia', when: 'feb.–jun. 2026', skills: ['Estudiar en inglés', 'Trabajo en equipo intercultural', 'Vivir fuera'] },
+        { title: '2.º Bachillerato, Ciencias Sociales', org: 'Colegio Peleteiro, Santiago de Compostela', when: '2022–2023', skills: ['Ciencias Sociales', 'Acceso a la universidad'] },
+        { title: '1.º Bachillerato', org: 'Monterey Bay Academy, California', when: '2021–2022', skills: ['Inmersión en inglés', 'Vivir fuera', 'Adaptación a otro país'] },
       ],
       toolsTitle: 'Herramientas y métodos',
       tools: [

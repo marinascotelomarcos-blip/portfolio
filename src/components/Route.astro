@@ -16,13 +16,13 @@ const short = ['GESTEMCO', 'ALEXCLA', 'Pescados Océano', 'Paca Hostelería'];
 type Item = { kind: 'study' | 'work' | 'next'; when: string; title: string; line: string; text?: string; skills?: string[]; node: string; lat?: number; lon?: number };
 const work = (i: number): Item => ({ kind: 'work', when: exp[i].when, title: exp[i].role, line: exp[i].org, text: exp[i].what, skills: exp[i].skills, node: short[i] });
 const items: Item[] = [
-  { kind: 'study', when: cal.when, title: cal.where, line: edu[3].org, text: edu[3].title, node: cal.where, lat: cal.lat, lon: cal.lon },
-  { kind: 'study', when: san.when, title: san.where, line: edu[2].org, text: edu[2].title, node: san.where, lat: san.lat, lon: san.lon },
-  { kind: 'study', when: cor.when, title: cor.where, line: edu[0].org, text: edu[0].title + ' · ' + edu[0].when, node: cor.where, lat: cor.lat, lon: cor.lon },
+  { kind: 'study', when: cal.when, title: cal.where, line: edu[3].org, text: edu[3].title, skills: edu[3].skills, node: cal.where, lat: cal.lat, lon: cal.lon },
+  { kind: 'study', when: san.when, title: san.where, line: edu[2].org, text: edu[2].title, skills: edu[2].skills, node: san.where, lat: san.lat, lon: san.lon },
+  { kind: 'study', when: cor.when, title: cor.where, line: edu[0].org, text: edu[0].title + ' · ' + edu[0].when, skills: edu[0].skills, node: cor.where, lat: cor.lat, lon: cor.lon },
   work(3),
   work(2),
   work(1),
-  { kind: 'study', when: edu[1].when, title: poz.where, line: edu[1].org, text: edu[1].title, node: poz.where, lat: poz.lat, lon: poz.lon },
+  { kind: 'study', when: edu[1].when, title: poz.where, line: edu[1].org, text: edu[1].title, skills: edu[1].skills, node: poz.where, lat: poz.lat, lon: poz.lon },
   work(0),
 ];
 const kindLabel = { study: ui.study, work: ui.work, next: ui.next };
@@ -42,7 +42,7 @@ const kinds = items.map((i) => i.kind);
             {it.text && <p class="stop-text">{it.text}</p>}
             {it.skills && (
               <div class="stop-skills">
-                <span class="mono">{lang === 'en' ? 'What I developed' : 'Lo que desarrollé'}</span>
+                <span class="mono">{it.kind === 'study' ? (lang === 'en' ? 'What I learned' : 'Lo que aprendí') : (lang === 'en' ? 'What I developed' : 'Lo que desarrollé')}</span>
                 <ul>{it.skills.map((s) => <li>{s}</li>)}</ul>
               </div>
             )}
