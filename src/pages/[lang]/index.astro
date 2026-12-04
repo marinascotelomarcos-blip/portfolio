@@ -1,10 +1,10 @@
 ---
 // Portada de una sola página (rama change/forma-clara). La versión anterior (sala 3D + ruta + cohete + cierre)
-// sigue en master; el globo y el cohete viven ahora en /ruta/.
+// sigue en master; la ruta vuelve a ser el globo con su información debajo (sin cohete).
 import Base from '../../layouts/Base.astro';
 import Room from '../../components/Room.astro';
 import { LOGOS } from '../../lib/logos';
-import RutaScroll from '../../components/RutaScroll.astro';
+import Route from '../../components/Route.astro';
 import AskCv from '../../components/AskCv.astro';
 import { T, LANGS, EMAIL, CV, GAME_URL, LINKEDIN, GITHUB, PHONE, PHONE_TEL, type Lang } from '../../lib/content';
 import { f, CHAT_VISIBLE } from '../../lib/forma';
@@ -57,8 +57,7 @@ const PREVIEW: Record<string, string> = { 'ciclo-watches': '/img/ciclo/web-previ
     <section id="ruta" class="blk" aria-labelledby="ruta-h">
       <h2 class="sec" id="ruta-h">{x.nav.route}</h2>
       <p class="prose">{x.ruta.lede}</p>
-      <RutaScroll lang={lang} />
-      <p class="rf-more"><a class="mono" href={`/${lang}/ruta/`}>{lang === 'en' ? 'See the full route, with the globe' : 'Ver la ruta completa, con el globo'} <span aria-hidden="true">→</span></a></p>
+      <Route lang={lang} />
     </section>
 
     <section id="contacto" class="blk contact-mini" aria-labelledby="contact-h">

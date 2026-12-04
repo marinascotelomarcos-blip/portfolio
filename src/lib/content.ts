@@ -41,7 +41,7 @@ type Dict = {
   about: {
     title: string; lede: string;
     storyTitle: string; story: string[];
-    expTitle: string; exp: { role: string; org: string; when: string; what: string }[];
+    expTitle: string; exp: { role: string; org: string; when: string; what: string; skills: string[] }[];
     eduTitle: string; edu: { title: string; org: string; when: string }[];
     toolsTitle: string; tools: { label: string; items: string }[];
     marketsTitle: string; markets: string;
@@ -130,7 +130,7 @@ export const T: Record<Lang, Dict> = {
       room: [
         { id: 'cards', label: 'Cinco Vidas', status: 'In production', href: '/en/projects/cinco-vidas/' },
         { id: 'phone', label: 'Personal Dashboard', status: 'Private · in use', href: '/en/projects/dashboard/' },
-        { id: 'globe', label: 'Route', status: 'California to Poznań', href: '/en/ruta/' },
+        { id: 'globe', label: 'Route', status: 'California to Poznań', href: '/en/#ruta' },
         { id: 'ciclo', label: 'CICLO Watches', status: 'Course project', href: '/en/projects/ciclo-watches/' },
       ],
       roomHint: 'Drag to turn the objects. Click one to open it.',
@@ -152,10 +152,10 @@ export const T: Record<Lang, Dict> = {
       ],
       expTitle: 'Experience',
       exp: [
-        { role: 'Accounting and administrative assistant', org: 'MAS Servicios GESTEMCO, S.L.', when: 'Jun–Jul 2026', what: 'Curricular internship. Basic accounting, VAT, payroll and simple reports for small companies and freelancers, with A3Con and A3Nom.' },
-        { role: 'Management and coordination assistant', org: 'ALEXCLA Facility Mgmt, S.L.', when: 'May–Jul 2025', what: 'Hotel management and works coordination: materials supervision, supplier coordination and administrative support.' },
-        { role: 'Supply manager', org: 'Pescados Océano Atlántico, S.L.U.', when: 'Sep 2024–Jan 2025', what: 'Order coordination and daily delivery of fresh fish, focused on punctuality and customer service.' },
-        { role: 'Waiter', org: 'Paca Hostelería, S.C.', when: 'Jun–Sep 2024', what: 'Customer service, bar, restocking and kitchen support.' },
+        { role: 'Accounting and administrative assistant', org: 'MAS Servicios GESTEMCO, S.L.', when: 'Jun–Jul 2026', what: 'Curricular internship. Basic accounting, VAT, payroll and simple reports for small companies and freelancers, with A3Con and A3Nom.', skills: ['Accounting', 'VAT', 'Payroll', 'A3Con · A3Nom', 'Reporting'] },
+        { role: 'Management and coordination assistant', org: 'ALEXCLA Facility Mgmt, S.L.', when: 'May–Jul 2025', what: 'Hotel management and works coordination: materials supervision, supplier coordination and administrative support.', skills: ['Supplier coordination', 'Materials control', 'Works follow-up', 'Admin support'] },
+        { role: 'Supply manager', org: 'Pescados Océano Atlántico, S.L.U.', when: 'Sep 2024–Jan 2025', what: 'Order coordination and daily delivery of fresh fish, focused on punctuality and customer service.', skills: ['Order planning', 'Daily logistics', 'Punctuality', 'Customer service'] },
+        { role: 'Waiter', org: 'Paca Hostelería, S.C.', when: 'Jun–Sep 2024', what: 'Customer service, bar, restocking and kitchen support.', skills: ['Customer service', 'Teamwork', 'Restocking', 'Working under pressure'] },
       ],
       eduTitle: 'Education',
       edu: [
@@ -382,7 +382,7 @@ export const T: Record<Lang, Dict> = {
       room: [
         { id: 'cards', label: 'Cinco Vidas', status: 'En producción', href: '/es/projects/cinco-vidas/' },
         { id: 'phone', label: 'Dashboard personal', status: 'Privado · en uso', href: '/es/projects/dashboard/' },
-        { id: 'globe', label: 'Ruta', status: 'De California a Poznań', href: '/es/ruta/' },
+        { id: 'globe', label: 'Ruta', status: 'De California a Poznań', href: '/es/#ruta' },
         { id: 'ciclo', label: 'CICLO Watches', status: 'Proyecto de clase', href: '/es/projects/ciclo-watches/' },
       ],
       roomHint: 'Arrastra para girar los objetos. Pulsa uno para abrirlo.',
@@ -404,10 +404,10 @@ export const T: Record<Lang, Dict> = {
       ],
       expTitle: 'Experiencia',
       exp: [
-        { role: 'Auxiliar administrativo-contable', org: 'MAS Servicios GESTEMCO, S.L.', when: 'jun.–jul. 2026', what: 'Prácticas curriculares. Contabilidad básica, IVA, nóminas e informes sencillos para pequeñas empresas y autónomos, con A3Con y A3Nom.' },
-        { role: 'Ayudante de Gestión y Coordinación', org: 'ALEXCLA Facility Mgmt, S.L.', when: 'may.–jul. 2025', what: 'Gestión hotelera y coordinación de obras: supervisión de materiales, coordinación de proveedores y apoyo administrativo.' },
-        { role: 'Responsable de Suministros', org: 'Pescados Océano Atlántico, S.L.U.', when: 'sept. 2024–ene. 2025', what: 'Coordinación de pedidos y reparto diario de pescado fresco, con foco en la puntualidad y el trato al cliente.' },
-        { role: 'Camarero', org: 'Paca Hostelería, S.C.', when: 'jun.–sept. 2024', what: 'Atención al cliente, barra, reposición y apoyo en cocina.' },
+        { role: 'Auxiliar administrativo-contable', org: 'MAS Servicios GESTEMCO, S.L.', when: 'jun.–jul. 2026', what: 'Prácticas curriculares. Contabilidad básica, IVA, nóminas e informes sencillos para pequeñas empresas y autónomos, con A3Con y A3Nom.', skills: ['Contabilidad', 'IVA', 'Nóminas', 'A3Con · A3Nom', 'Informes'] },
+        { role: 'Ayudante de Gestión y Coordinación', org: 'ALEXCLA Facility Mgmt, S.L.', when: 'may.–jul. 2025', what: 'Gestión hotelera y coordinación de obras: supervisión de materiales, coordinación de proveedores y apoyo administrativo.', skills: ['Coordinación de proveedores', 'Control de materiales', 'Seguimiento de obra', 'Apoyo administrativo'] },
+        { role: 'Responsable de Suministros', org: 'Pescados Océano Atlántico, S.L.U.', when: 'sept. 2024–ene. 2025', what: 'Coordinación de pedidos y reparto diario de pescado fresco, con foco en la puntualidad y el trato al cliente.', skills: ['Planificación de pedidos', 'Logística diaria', 'Puntualidad', 'Trato al cliente'] },
+        { role: 'Camarero', org: 'Paca Hostelería, S.C.', when: 'jun.–sept. 2024', what: 'Atención al cliente, barra, reposición y apoyo en cocina.', skills: ['Atención al cliente', 'Trabajo en equipo', 'Reposición', 'Ritmo alto'] },
       ],
       eduTitle: 'Formación',
       edu: [
